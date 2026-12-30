@@ -8,8 +8,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.LinkedHashMap;
@@ -17,7 +15,6 @@ import java.util.Map;
 
 public class AppData {
     private static final String PROJECTS_FILE = "projects.dat";
-    private static final String PIN_FILE = "pin.dat";
     private static final String RECORD_PROJECT = "PROJECT";
     private static final String RECORD_TASK = "TASK";
 
@@ -192,67 +189,6 @@ public class AppData {
             saveData();
         }
         return removed;
-    }
-
-    public static boolean hasConfiguredPin() {
-        Path pinPath = storageDirectory.resolve(PIN_FILE);
-        if (!Files.exists(pinPath)) {
-            return false;
-        }
-        try {
-            String stored = Files.readString(pinPath, StandardCharsets.UTF_8).trim();
-            return !stored.isEmpty();
-        } catch (IOException e) {
-            return false;
-        }
-    }
-
-    public static boolean configurePin(String pin) {
-        if (pin == null || !pin.matches("\\d{6}")) {
-            return false;
-        }
-        try {
-            Files.createDirectories(storageDirectory);
-            Path pinPath = storageDirectory.resolve(PIN_FILE);
-            String hashed = hashPin(pin);
-            Files.writeString(pinPath, hashed, StandardCharsets.UTF_8);
-            return true;
-        } catch (IOException e) {
-            throw new IllegalStateException("Failed to save PIN configuration", e);
-        }
-    }
-
-    public static boolean verifyPin(String pin) {
-        if (pin == null || !pin.matches("\\d{6}")) {
-            return false;
-        }
-        Path pinPath = storageDirectory.resolve(PIN_FILE);
-        if (!Files.exists(pinPath)) {
-            return false;
-        }
-        try {
-            String storedHash = Files.readString(pinPath, StandardCharsets.UTF_8).trim();
-            String inputHash = hashPin(pin);
-            return MessageDigest.isEqual(
-                    storedHash.getBytes(StandardCharsets.UTF_8),
-                    inputHash.getBytes(StandardCharsets.UTF_8));
-        } catch (IOException e) {
-            return false;
-        }
-    }
-
-    private static String hashPin(String pin) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(pin.getBytes(StandardCharsets.UTF_8));
-            StringBuilder hex = new StringBuilder();
-            for (byte b : hash) {
-                hex.append(String.format("%02x", b));
-            }
-            return hex.toString();
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 algorithm unavailable", e);
-        }
     }
 
     private static String encode(String value) {

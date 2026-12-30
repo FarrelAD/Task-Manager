@@ -25,7 +25,6 @@ class AppDataTest {
         assertTrue(AppData.getProjectsData().isEmpty());
         assertTrue(AppData.getTasksData("Software Development").isEmpty());
         assertTrue(AppData.getTasksData(null).isEmpty());
-        assertFalse(AppData.hasConfiguredPin());
     }
 
     @Test
@@ -76,16 +75,5 @@ class AppDataTest {
         assertTrue(AppData.deleteTask("Personal", updated));
         AppData.initializeData();
         assertTrue(AppData.getTasksData("Personal").isEmpty());
-    }
-
-    @Test
-    void pinConfigurationAndVerificationPersists() {
-        assertFalse(AppData.configurePin("12345"));
-        assertFalse(AppData.configurePin("abcdef"));
-        assertTrue(AppData.configurePin("654321"));
-        assertTrue(AppData.hasConfiguredPin());
-
-        assertTrue(AppData.verifyPin("654321"));
-        assertFalse(AppData.verifyPin("123123"));
     }
 }

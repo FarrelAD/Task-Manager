@@ -1,7 +1,10 @@
 package com.farrelad.taskmanager;
 
-import com.farrelad.taskmanager.controllers.LoginController;
+import com.farrelad.taskmanager.controllers.DashboardController;
+import com.farrelad.taskmanager.controllers.SidebarController;
+import com.farrelad.taskmanager.helper.SceneHelper;
 import java.io.IOException;
+import java.util.Map;
 import java.util.Objects;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -15,11 +18,16 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws IOException {
         primaryStage.setTitle("Task Manager");
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/Login.fxml"));
-        Parent root = loader.load();
+        FXMLLoader dashboardLoader =
+                new FXMLLoader(getClass().getResource("/views/Dashboard.fxml"));
+        Parent root = dashboardLoader.load();
 
-        LoginController loginController = loader.getController();
-        loginController.setLoginStage(primaryStage);
+        SidebarController.setMainStage(primaryStage);
+        DashboardController.setMainStage(primaryStage);
+
+        Map<String, Double> sceneDimension = SceneHelper.getSceneDimension(0.8);
+        Scene scene = new Scene(root, sceneDimension.get("width"), sceneDimension.get("height"));
+        SceneHelper.applyTheme(scene);
 
         primaryStage
                 .getIcons()
@@ -27,10 +35,7 @@ public class Main extends Application {
                         new Image(
                                 Objects.requireNonNull(
                                         getClass().getResourceAsStream("/img/task-icon.png"))));
-
-        Scene scene = new Scene(root, 400, 300);
         primaryStage.setScene(scene);
-        primaryStage.setResizable(false);
         primaryStage.show();
     }
 

@@ -1,0 +1,301 @@
+/* ==========================================================================
+   TaskUP — Flat Two-Tone Monochrome Theme (Black / Dark Grey / White)
+   ========================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Arial", sans-serif;
+    -fx-focus-color: #111111;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Canvases */
+.app-canvas {
+    -fx-background-color: #F5F5F5;
+}
+
+/* Typography */
+.title-xl {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.title-lg {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+}
+
+.validation-error {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B00020;
+}
+
+.validation-success {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.empty-state-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #737373;
+}
+
+/* Buttons */
+.btn-primary {
+    -fx-background-color: #111111;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 22 9 22;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2B2B2B;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #000000;
+}
+
+.btn-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #111111;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 20;
+    -fx-border-color: #D4D4D4;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #F0F0F0;
+    -fx-border-color: #111111;
+}
+
+/* Inputs */
+.text-field,
+.text-area,
+.password-field {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #111111;
+    -fx-prompt-text-fill: #8C8C8C;
+    -fx-background-radius: 8;
+    -fx-border-color: #D4D4D4;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 10 8 10;
+}
+
+.text-field:focused,
+.text-area:focused,
+.password-field:focused {
+    -fx-border-color: #111111;
+}
+
+.text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+}
+
+.combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D4D4D4;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.combo-box:focused {
+    -fx-border-color: #111111;
+}
+
+/* Sidebar (Dark Two-Tone Anchor) */
+.sidebar {
+    -fx-background-color: #111111;
+    -fx-padding: 28 16 28 16;
+}
+
+.sidebar-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-padding: 0 8 20 8;
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A3A3A3;
+    -fx-font-size: 15px;
+    -fx-font-weight: normal;
+    -fx-alignment: center-left;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.nav-btn:hover {
+    -fx-background-color: #222222;
+    -fx-text-fill: #FFFFFF;
+}
+
+.nav-btn-active {
+    -fx-background-color: #262626;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+/* Dashboard Project Cards */
+.project-card {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 20 22 20 22;
+    -fx-background-radius: 12;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.project-card:hover {
+    -fx-border-color: #111111;
+    -fx-background-color: #FAFAFA;
+}
+
+.card-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.card-meta {
+    -fx-font-size: 13px;
+    -fx-text-fill: #737373;
+}
+
+.progress-track {
+    -fx-background-color: #E6E6E6;
+    -fx-background-radius: 4;
+    -fx-min-height: 6;
+    -fx-pref-height: 6;
+    -fx-max-height: 6;
+}
+
+.progress-fill {
+    -fx-background-color: #111111;
+    -fx-background-radius: 4;
+    -fx-min-height: 6;
+    -fx-pref-height: 6;
+    -fx-max-height: 6;
+}
+
+/* Kanban Columns & Task Cards */
+.kanban-column {
+    -fx-background-color: #ECECEC;
+    -fx-padding: 14;
+    -fx-background-radius: 12;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.column-pill-header {
+    -fx-background-color: #111111;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 16;
+}
+
+.column-count-badge {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #111111;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+    -fx-background-radius: 12;
+    -fx-border-color: #D4D4D4;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.task-card {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #111111;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 12 14 12 14;
+    -fx-background-radius: 10;
+    -fx-border-color: #DCDCDC;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+
+.task-card:hover {
+    -fx-border-color: #111111;
+    -fx-background-color: #FAFAFA;
+}
+
+/* Dialogs & Alerts */
+.monochrome-dialog {
+    -fx-background-color: #FFFFFF;
+}
+
+.monochrome-dialog .header-panel {
+    -fx-background-color: #F5F5F5;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.monochrome-dialog .header-panel .label {
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.monochrome-dialog .content.label {
+    -fx-text-fill: #333333;
+    -fx-font-size: 13px;
+}
+
+.monochrome-dialog .button-bar .button {
+    -fx-background-color: #111111;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 16;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.monochrome-dialog .button-bar .button:hover {
+    -fx-background-color: #2B2B2B;
+}
+
+.monochrome-dialog .button-bar .button:cancel {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #111111;
+    -fx-border-color: #D4D4D4;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+}

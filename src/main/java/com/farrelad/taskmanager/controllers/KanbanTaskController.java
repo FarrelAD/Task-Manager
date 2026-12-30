@@ -1,5 +1,6 @@
 package com.farrelad.taskmanager.controllers;
 
+import com.farrelad.taskmanager.helper.SceneHelper;
 import com.farrelad.taskmanager.models.Task;
 import com.farrelad.taskmanager.storage.AppData;
 import javafx.fxml.FXML;
@@ -29,6 +30,12 @@ public class KanbanTaskController {
 
     @FXML private VBox doneColumn;
 
+    @FXML private Label todoCountLabel;
+
+    @FXML private Label inProgressCountLabel;
+
+    @FXML private Label doneCountLabel;
+
     @FXML
     private void initialize() {
         if (projectTitleLabel != null && projectName != null) {
@@ -47,6 +54,7 @@ public class KanbanTaskController {
             return;
         }
         Dialog<ButtonType> dialog = new Dialog<>();
+        SceneHelper.styleDialog(dialog);
         dialog.setTitle("New Task");
         dialog.setHeaderText("Add a task to '" + projectName + "'");
 
@@ -92,6 +100,7 @@ public class KanbanTaskController {
 
     private void handleEditTask(Task task) {
         Dialog<ButtonType> dialog = new Dialog<>();
+        SceneHelper.styleDialog(dialog);
         dialog.setTitle("Edit Task");
         dialog.setHeaderText("Update or delete task");
 
@@ -146,30 +155,36 @@ public class KanbanTaskController {
         clearColumnTasks(inProgressColumn);
         clearColumnTasks(doneColumn);
 
+        int todoCount = 0;
+        int inProgressCount = 0;
+        int doneCount = 0;
+
         for (Task task : AppData.getTasksData(projectName)) {
             Button taskButton = new Button(task.getName());
-
-            taskButton.setPrefWidth(230);
-            taskButton.setStyle(
-                    """
-                -fx-background-color: #D2C7FF;
-                -fx-text-fill: #0D0D55;
-                -fx-font-weight: bold;
-                -fx-font-size: 16px;
-                -fx-alignment: center-left;
-                -fx-border-color: black;
-                -fx-border-width: 2px;
-                -fx-cursor: hand;
-            """);
+            taskButton.setPrefWidth(232);
+            taskButton.setMaxWidth(Double.MAX_VALUE);
+            taskButton.getStyleClass().add("task-card");
             taskButton.setOnAction(e -> handleEditTask(task));
 
             switch (task.getStatus()) {
-                case STATUS_TODO -> todoColumn.getChildren().add(taskButton);
-                case STATUS_IN_PROGRESS -> inProgressColumn.getChildren().add(taskButton);
-                case STATUS_DONE -> doneColumn.getChildren().add(taskButton);
-                default -> todoColumn.getChildren().add(taskButton);
+                case STATUS_IN_PROGRESS -> {
+                    inProgressColumn.getChildren().add(taskButton);
+                    inProgressCount++;
+                }
+                case STATUS_DONE -> {
+                    doneColumn.getChildren().add(taskButton);
+                    doneCount++;
+                }
+                default -> {
+                    todoColumn.getChildren().add(taskButton);
+                    todoCount++;
+                }
             }
         }
+
+        todoCountLabel.setText(String.valueOf(todoCount));
+        inProgressCountLabel.setText(String.valueOf(inProgressCount));
+        doneCountLabel.setText(String.valueOf(doneCount));
     }
 
     private void clearColumnTasks(VBox column) {
@@ -180,6 +195,7 @@ public class KanbanTaskController {
 
     private void showErrorAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
+        SceneHelper.styleDialog(alert);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);

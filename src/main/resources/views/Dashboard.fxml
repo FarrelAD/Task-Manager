@@ -11,25 +11,25 @@
 <HBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.farrelad.taskmanager.controllers.DashboardController"
-      spacing="50"
-      style="-fx-background-color: #ECF0F1;">
+      spacing="40"
+      styleClass="app-canvas">
 
     <fx:include source="../components/Sidebar.fxml"/>
 
-    <VBox spacing="20" HBox.hgrow="ALWAYS">
+    <VBox spacing="24" HBox.hgrow="ALWAYS">
         <padding>
-            <Insets top="30" right="30" bottom="30" left="0"/>
+            <Insets top="32" right="36" bottom="32" left="0"/>
         </padding>
         <HBox alignment="CENTER_LEFT" spacing="20">
-            <Label style="-fx-font-weight: bold; -fx-font-size: 20px;" text="My Projects"/>
+            <Label styleClass="title-lg" text="My Projects"/>
             <Button fx:id="newProjectButton"
                     text="+ New Project"
                     onAction="#handleNewProject"
-                    style="-fx-background-color: #0D0D55; -fx-text-fill: #d9f103; -fx-font-weight: bold; -fx-padding: 8 16; -fx-cursor: hand;"/>
+                    styleClass="btn-primary"/>
         </HBox>
-        <GridPane fx:id="projectsGrid" hgap="50" vgap="20">
+        <GridPane fx:id="projectsGrid" hgap="24" vgap="24">
             <columnConstraints>
-                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS"/>
+                <ColumnConstraints halignment="LEFT" hgrow="ALWAYS"/>
             </columnConstraints>
         </GridPane>
     </VBox>

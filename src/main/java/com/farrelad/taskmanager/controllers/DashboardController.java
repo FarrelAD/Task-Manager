@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -17,6 +18,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -24,6 +27,7 @@ public class DashboardController {
     private static Stage mainStage;
 
     private static final int MAX_COLUMNS = 3;
+    private static final double PROGRESS_BAR_WIDTH = 180.0;
 
     @FXML private GridPane projectsGrid;
 
@@ -39,6 +43,7 @@ public class DashboardController {
     @FXML
     private void handleNewProject() {
         TextInputDialog dialog = new TextInputDialog();
+        SceneHelper.styleDialog(dialog);
         dialog.setTitle("New Project");
         dialog.setHeaderText("Create a new project");
         dialog.setContentText("Project name:");
@@ -64,7 +69,7 @@ public class DashboardController {
             Label emptyLabel =
                     new Label(
                             "No projects yet. Click '+ New Project' to create your first project.");
-            emptyLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #7F8C8D;");
+            emptyLabel.getStyleClass().add("empty-state-label");
             projectsGrid.add(emptyLabel, 0, 0);
             return;
         }
@@ -87,26 +92,38 @@ public class DashboardController {
 
     private VBox createProjectCard(String projectName, Project project) {
         VBox layout = new VBox(10);
+        layout.setPrefWidth(240);
+        layout.setAlignment(Pos.CENTER_LEFT);
+        layout.getStyleClass().add("project-card");
+
+        int totalTasks = project.getTasks().size();
+        long doneTasks =
+                project.getTasks().stream().filter(task -> "Done".equals(task.getStatus())).count();
+
         Label label = new Label(projectName);
-        Label taskCountLabel = new Label(project.getTasks().size() + " task(s)");
+        label.getStyleClass().add("card-title");
 
-        layout.setStyle(
-                """
-            -fx-background-color: #FFFFFF;
-            -fx-padding: 20px;
-            -fx-alignment: CENTER;
-            -fx-effect: dropshadow(gaussian, #888888, 5, 0.5, 2, 2);
-            -fx-cursor: hand;
-        """);
+        String metaText =
+                totalTasks == 0 ? "0 tasks" : doneTasks + " / " + totalTasks + " tasks done";
+        Label taskCountLabel = new Label(metaText);
+        taskCountLabel.getStyleClass().add("card-meta");
 
-        label.setStyle("-fx-font-weight: bold; -fx-font-size: 18px;");
-        taskCountLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: #7F8C8D;");
+        Pane progressTrack = new Pane();
+        progressTrack.setPrefWidth(PROGRESS_BAR_WIDTH);
+        progressTrack.setMaxWidth(PROGRESS_BAR_WIDTH);
+        progressTrack.getStyleClass().add("progress-track");
+
+        Region progressFill = new Region();
+        double fillWidth = totalTasks == 0 ? 0.0 : (PROGRESS_BAR_WIDTH * doneTasks / totalTasks);
+        progressFill.setPrefWidth(fillWidth);
+        progressFill.getStyleClass().add("progress-fill");
+        progressTrack.getChildren().add(progressFill);
 
         ContextMenu contextMenu = createProjectContextMenu(projectName);
         layout.setOnContextMenuRequested(
                 e -> contextMenu.show(layout, e.getScreenX(), e.getScreenY()));
 
-        layout.getChildren().addAll(label, taskCountLabel);
+        layout.getChildren().addAll(label, taskCountLabel, progressTrack);
         layout.setOnMouseClicked(
                 e -> {
                     if (e.getButton() == javafx.scene.input.MouseButton.PRIMARY) {
@@ -128,6 +145,7 @@ public class DashboardController {
 
     private void handleRenameProject(String oldName) {
         TextInputDialog dialog = new TextInputDialog(oldName);
+        SceneHelper.styleDialog(dialog);
         dialog.setTitle("Rename Project");
         dialog.setHeaderText("Rename project '" + oldName + "'");
         dialog.setContentText("New name:");
@@ -147,6 +165,7 @@ public class DashboardController {
 
     private void handleDeleteProject(String projectName) {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        SceneHelper.styleDialog(confirm);
         confirm.setTitle("Delete Project");
         confirm.setHeaderText("Delete '" + projectName + "'?");
         confirm.setContentText("This will permanently remove the project and all its tasks.");
@@ -174,11 +193,13 @@ public class DashboardController {
 
         Map<String, Double> sceneDimension = SceneHelper.getSceneDimension(0.8);
         Scene scene = new Scene(root, sceneDimension.get("width"), sceneDimension.get("height"));
+        SceneHelper.applyTheme(scene);
         mainStage.setScene(scene);
     }
 
     private void showErrorAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
+        SceneHelper.styleDialog(alert);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
