@@ -6,7 +6,7 @@
 
   <groupId>com.farrelad</groupId>
   <artifactId>TaskManager</artifactId>
-  <version>1.0.1</version>
+  <version>1.0.2</version>
   <name>TaskManager</name>
 
   <properties>
@@ -205,7 +205,6 @@
               <noManPages>true</noManPages>
               <stripDebug>true</stripDebug>
               <noHeaderFiles>true</noHeaderFiles>
-              <compress>2</compress>
             </configuration>
           </execution>
         </executions>
