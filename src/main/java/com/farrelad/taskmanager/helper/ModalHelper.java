@@ -99,6 +99,7 @@ public final class ModalHelper {
 
         HBox actions = createActionBar(cancelBtn, saveBtn);
         VBox card = createModalCard(modal, title, false, new VBox(8, promptLabel, input), actions);
+        javafx.application.Platform.runLater(input::requestFocus);
         showAndWait(modal, card, DEFAULT_MODAL_WIDTH);
         return Optional.ofNullable(result.get());
     }

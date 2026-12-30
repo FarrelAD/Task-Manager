@@ -22,4 +22,4 @@ jobs:
         run: chmod +x mvnw
 
       - name: Verify formatting, lint, static analysis, tests, and jlink
-        run: ./mvnw -B verify javafx:jlink
+        run: xvfb-run -a ./mvnw -B verify javafx:jlink

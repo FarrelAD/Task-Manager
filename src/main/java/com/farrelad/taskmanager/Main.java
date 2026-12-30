@@ -19,7 +19,9 @@ import javafx.stage.StageStyle;
 public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
-        primaryStage.initStyle(StageStyle.UNDECORATED);
+        if (primaryStage.getStyle() != StageStyle.UNDECORATED) {
+            primaryStage.initStyle(StageStyle.UNDECORATED);
+        }
         primaryStage.setTitle("Task Manager");
 
         FXMLLoader dashboardLoader =
