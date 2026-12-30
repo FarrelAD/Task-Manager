@@ -65,8 +65,9 @@ public class AppData {
             String taskName = decode(parts[2]);
             String description = decode(parts[3]);
             String status = decode(parts[4]);
+            String dueDate = parts.length >= 6 ? decode(parts[5]) : "";
             Project project = projectsData.computeIfAbsent(projectName, Project::new);
-            project.addTask(new Task(taskName, description, status));
+            project.addTask(new Task(taskName, description, status, dueDate));
         }
     }
 
@@ -89,7 +90,9 @@ public class AppData {
                                         + "|"
                                         + encode(task.getDescription())
                                         + "|"
-                                        + encode(task.getStatus()));
+                                        + encode(task.getStatus())
+                                        + "|"
+                                        + encode(task.getDueDate()));
                         writer.newLine();
                     }
                 }
@@ -164,6 +167,16 @@ public class AppData {
             String newName,
             String newDescription,
             String newStatus) {
+        return updateTask(projectName, task, newName, newDescription, newStatus, null);
+    }
+
+    public static boolean updateTask(
+            String projectName,
+            Task task,
+            String newName,
+            String newDescription,
+            String newStatus,
+            String newDueDate) {
         if (projectName == null || task == null || !projectsData.containsKey(projectName)) {
             return false;
         }
@@ -175,6 +188,9 @@ public class AppData {
         }
         if (newStatus != null && !newStatus.isBlank()) {
             task.setStatus(newStatus);
+        }
+        if (newDueDate != null) {
+            task.setDueDate(newDueDate.trim());
         }
         saveData();
         return true;

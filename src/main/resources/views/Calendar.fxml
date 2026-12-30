@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.farrelad.taskmanager.controllers.CalendarController"
+      spacing="32"
+      styleClass="app-canvas">
+
+    <fx:include source="../components/Sidebar.fxml"/>
+
+    <HBox spacing="24" HBox.hgrow="ALWAYS">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="0"/>
+        </padding>
+
+        <!-- Monthly Calendar Grid -->
+        <VBox spacing="16" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="monthTitleLabel" styleClass="title-lg" text="Month Year"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="prevMonthBtn" text="‹" styleClass="btn-secondary"/>
+                <Button fx:id="todayBtn" text="Today" styleClass="btn-primary"/>
+                <Button fx:id="nextMonthBtn" text="›" styleClass="btn-secondary"/>
+            </HBox>
+
+            <GridPane fx:id="calendarGrid" hgap="8" vgap="8" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Selected Date Detail Panel -->
+        <VBox prefWidth="260" minWidth="240" spacing="14" styleClass="side-panel-card">
+            <Label fx:id="selectedDateLabel" styleClass="card-title" text="Selected Date"/>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: transparent;">
+                <VBox fx:id="dayTasksBox" spacing="10"/>
+            </ScrollPane>
+        </VBox>
+    </HBox>
+</HBox>

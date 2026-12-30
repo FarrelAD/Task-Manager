@@ -2,6 +2,7 @@ package com.farrelad.taskmanager;
 
 import com.farrelad.taskmanager.controllers.DashboardController;
 import com.farrelad.taskmanager.controllers.SidebarController;
+import com.farrelad.taskmanager.helper.NavigationHelper;
 import com.farrelad.taskmanager.helper.SceneHelper;
 import com.farrelad.taskmanager.helper.WindowHelper;
 import java.io.IOException;
@@ -44,6 +45,10 @@ public class Main extends Application {
                                 Objects.requireNonNull(
                                         getClass().getResourceAsStream("/img/task-icon.png"))));
         primaryStage.setScene(scene);
+        NavigationHelper.init(
+                primaryStage,
+                new NavigationHelper.NavEntry(
+                        NavigationHelper.ROUTE_DASHBOARD, "/views/Dashboard.fxml", null));
         primaryStage.show();
     }
 

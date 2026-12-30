@@ -49,7 +49,7 @@ class AppDataTest {
     @Test
     void taskCrudPersistsAcrossReload() {
         assertTrue(AppData.createNewProject("Personal"));
-        Task task = new Task("Buy Groceries", "Milk|Eggs\nBread", "To Do");
+        Task task = new Task("Buy Groceries", "Milk|Eggs\nBread", "To Do", "2026-12-31");
         assertTrue(AppData.createNewTask("Personal", task));
 
         AppData.initializeData();
@@ -58,6 +58,7 @@ class AppDataTest {
         assertEquals("Buy Groceries", reloaded.get(0).getName());
         assertEquals("Milk|Eggs\nBread", reloaded.get(0).getDescription());
         assertEquals("To Do", reloaded.get(0).getStatus());
+        assertEquals("2026-12-31", reloaded.get(0).getDueDate());
 
         assertTrue(
                 AppData.updateTask(
@@ -65,12 +66,14 @@ class AppDataTest {
                         reloaded.get(0),
                         "Buy Organic Groceries",
                         "Milk & Eggs",
-                        "In Progress"));
+                        "In Progress",
+                        "2027-01-05"));
         AppData.initializeData();
         Task updated = AppData.getTasksData("Personal").get(0);
         assertEquals("Buy Organic Groceries", updated.getName());
         assertEquals("Milk & Eggs", updated.getDescription());
         assertEquals("In Progress", updated.getStatus());
+        assertEquals("2027-01-05", updated.getDueDate());
 
         assertTrue(AppData.deleteTask("Personal", updated));
         AppData.initializeData();

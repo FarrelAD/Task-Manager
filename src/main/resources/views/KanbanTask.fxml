@@ -11,10 +11,17 @@
 
     <fx:include source="../components/Sidebar.fxml" />
 
-    <VBox spacing="24" HBox.hgrow="ALWAYS">
+    <VBox spacing="18" HBox.hgrow="ALWAYS">
         <padding>
-            <Insets top="32" right="36" bottom="32" left="0"/>
+            <Insets top="24" right="36" bottom="32" left="0"/>
         </padding>
+        <HBox alignment="CENTER_LEFT" spacing="6">
+            <Button fx:id="backButton" text="← Back" onAction="#handleBack" styleClass="breadcrumb-btn" />
+            <Label styleClass="breadcrumb-sep" text="|" />
+            <Button text="Dashboard" onAction="#handleBreadcrumbDashboard" styleClass="breadcrumb-btn" />
+            <Label styleClass="breadcrumb-sep" text="›" />
+            <Label fx:id="breadcrumbProjectLabel" styleClass="breadcrumb-current" text="Project" />
+        </HBox>
         <HBox alignment="CENTER_LEFT" spacing="20">
             <Label fx:id="projectTitleLabel" styleClass="title-lg" text="Project" />
             <Button fx:id="newTaskButton"

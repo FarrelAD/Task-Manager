@@ -12,7 +12,6 @@
       </VBox.margin>
    </Label>
     <Button fx:id="dashboardButton" maxWidth="Infinity" styleClass="nav-btn-active" text="Dashboard" />
+    <Button fx:id="allTasksButton" maxWidth="Infinity" styleClass="nav-btn" text="All Tasks" />
     <Button fx:id="calendarButton" maxWidth="Infinity" styleClass="nav-btn" text="Calendar" />
-    <Button fx:id="settingsButton" maxWidth="Infinity" styleClass="nav-btn" text="Settings" />
-    <Button fx:id="accountButton" maxWidth="Infinity" styleClass="nav-btn" text="Account" />
 </VBox>

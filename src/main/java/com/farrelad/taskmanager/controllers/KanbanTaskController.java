@@ -1,6 +1,7 @@
 package com.farrelad.taskmanager.controllers;
 
 import com.farrelad.taskmanager.helper.ModalHelper;
+import com.farrelad.taskmanager.helper.NavigationHelper;
 import com.farrelad.taskmanager.models.Task;
 import com.farrelad.taskmanager.storage.AppData;
 import javafx.fxml.FXML;
@@ -31,6 +32,8 @@ public class KanbanTaskController {
 
     @FXML private Label projectTitleLabel;
 
+    @FXML private Label breadcrumbProjectLabel;
+
     @FXML private VBox todoColumn;
 
     @FXML private VBox inProgressColumn;
@@ -48,10 +51,27 @@ public class KanbanTaskController {
         if (projectTitleLabel != null && projectName != null) {
             projectTitleLabel.setText(projectName);
         }
+        if (breadcrumbProjectLabel != null && projectName != null) {
+            breadcrumbProjectLabel.setText(projectName);
+        }
         setupColumnDropTarget(todoColumn, STATUS_TODO);
         setupColumnDropTarget(inProgressColumn, STATUS_IN_PROGRESS);
         setupColumnDropTarget(doneColumn, STATUS_DONE);
         updateTasksList();
+    }
+
+    @FXML
+    private void handleBack() {
+        if (NavigationHelper.canGoBack()) {
+            NavigationHelper.goBack();
+        } else {
+            NavigationHelper.navigateToDashboard();
+        }
+    }
+
+    @FXML
+    private void handleBreadcrumbDashboard() {
+        NavigationHelper.navigateToDashboard();
     }
 
     public static void setData(String project) {
@@ -74,7 +94,8 @@ public class KanbanTaskController {
                             }
                             String desc =
                                     result.description() == null ? "" : result.description().trim();
-                            Task newTask = new Task(title.trim(), desc, result.status());
+                            Task newTask =
+                                    new Task(title.trim(), desc, result.status(), result.dueDate());
                             AppData.createNewTask(projectName, newTask);
                             updateTasksList();
                         });
@@ -100,7 +121,8 @@ public class KanbanTaskController {
                                     task,
                                     title,
                                     result.description(),
-                                    result.status());
+                                    result.status(),
+                                    result.dueDate());
                             updateTasksList();
                         });
     }

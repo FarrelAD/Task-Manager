@@ -45,6 +45,20 @@ public final class WindowHelper {
     }
 
     private static HBox createTitleBar(Stage stage, String title) {
+        Button backBtn = new Button("←");
+        backBtn.getStyleClass().add("nav-history-btn");
+        backBtn.setOnAction(e -> NavigationHelper.goBack());
+
+        Button forwardBtn = new Button("→");
+        forwardBtn.getStyleClass().add("nav-history-btn");
+        forwardBtn.setOnAction(e -> NavigationHelper.goForward());
+
+        NavigationHelper.setOnHistoryChanged(
+                () -> {
+                    backBtn.setDisable(!NavigationHelper.canGoBack());
+                    forwardBtn.setDisable(!NavigationHelper.canGoForward());
+                });
+
         Label titleLabel = new Label(title);
         titleLabel.getStyleClass().add("title-bar-text");
 
@@ -63,7 +77,16 @@ public final class WindowHelper {
         closeBtn.getStyleClass().addAll("window-btn", "window-close-btn");
         closeBtn.setOnAction(e -> stage.close());
 
-        HBox titleBar = new HBox(4, titleLabel, spacer, minimizeBtn, maximizeBtn, closeBtn);
+        HBox titleBar =
+                new HBox(
+                        6,
+                        backBtn,
+                        forwardBtn,
+                        titleLabel,
+                        spacer,
+                        minimizeBtn,
+                        maximizeBtn,
+                        closeBtn);
         titleBar.setAlignment(Pos.CENTER_LEFT);
         titleBar.getStyleClass().add("title-bar");
 

@@ -1,6 +1,8 @@
 package com.farrelad.taskmanager.helper;
 
 import com.farrelad.taskmanager.models.Task;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -8,6 +10,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -27,7 +30,7 @@ public final class ModalHelper {
 
     /** Result returned by the task editor modal. */
     public record TaskDialogResult(
-            boolean deleted, String name, String description, String status) {}
+            boolean deleted, String name, String description, String status, String dueDate) {}
 
     private ModalHelper() {}
 
@@ -120,6 +123,22 @@ public final class ModalHelper {
         statusBox.setValue(existingTask == null ? "To Do" : existingTask.getStatus());
         statusBox.setMaxWidth(Double.MAX_VALUE);
 
+        DatePicker dueDatePicker = new DatePicker();
+        dueDatePicker.setPromptText("Optional due date");
+        dueDatePicker.setMaxWidth(Double.MAX_VALUE);
+        if (existingTask != null
+                && existingTask.getDueDate() != null
+                && !existingTask.getDueDate().isBlank()) {
+            try {
+                dueDatePicker.setValue(LocalDate.parse(existingTask.getDueDate()));
+            } catch (DateTimeParseException ignored) {
+                dueDatePicker.setValue(null);
+            }
+        }
+        Button clearDateBtn = createSecondaryButton("Clear", () -> dueDatePicker.setValue(null));
+        HBox dateRow = new HBox(8, dueDatePicker, clearDateBtn);
+        HBox.setHgrow(dueDatePicker, Priority.ALWAYS);
+
         VBox form =
                 new VBox(
                         8,
@@ -128,19 +147,26 @@ public final class ModalHelper {
                         fieldLabel("Description"),
                         descriptionField,
                         fieldLabel("Status"),
-                        statusBox);
+                        statusBox,
+                        fieldLabel("Due Date (Optional)"),
+                        dateRow);
 
         Button cancelBtn = createSecondaryButton("Cancel", modal::close);
         Button saveBtn =
                 createPrimaryButton(
                         "Save",
                         () -> {
+                            String dueDate =
+                                    dueDatePicker.getValue() == null
+                                            ? ""
+                                            : dueDatePicker.getValue().toString();
                             result.set(
                                     new TaskDialogResult(
                                             false,
                                             nameField.getText(),
                                             descriptionField.getText(),
-                                            statusBox.getValue()));
+                                            statusBox.getValue(),
+                                            dueDate));
                             modal.close();
                         });
 
@@ -151,7 +177,7 @@ public final class ModalHelper {
             deleteBtn.getStyleClass().add("btn-danger-outline");
             deleteBtn.setOnAction(
                     e -> {
-                        result.set(new TaskDialogResult(true, null, null, null));
+                        result.set(new TaskDialogResult(true, null, null, null, null));
                         modal.close();
                     });
             Region spacer = new Region();
