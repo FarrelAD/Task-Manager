@@ -1,6 +1,7 @@
 package com.farrelad.taskmanager.controllers;
 
-import com.farrelad.taskmanager.helper.SceneHelper;
+import com.farrelad.taskmanager.helper.ModalHelper;
+import com.farrelad.taskmanager.helper.WindowHelper;
 import com.farrelad.taskmanager.models.Project;
 import com.farrelad.taskmanager.storage.AppData;
 import java.io.IOException;
@@ -10,13 +11,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
-import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
@@ -42,13 +39,7 @@ public class DashboardController {
 
     @FXML
     private void handleNewProject() {
-        TextInputDialog dialog = new TextInputDialog();
-        SceneHelper.styleDialog(dialog);
-        dialog.setTitle("New Project");
-        dialog.setHeaderText("Create a new project");
-        dialog.setContentText("Project name:");
-
-        dialog.showAndWait()
+        ModalHelper.showTextInput(mainStage, "New Project", "Project name", "")
                 .ifPresent(
                         name -> {
                             if (AppData.createNewProject(name)) {
@@ -144,13 +135,7 @@ public class DashboardController {
     }
 
     private void handleRenameProject(String oldName) {
-        TextInputDialog dialog = new TextInputDialog(oldName);
-        SceneHelper.styleDialog(dialog);
-        dialog.setTitle("Rename Project");
-        dialog.setHeaderText("Rename project '" + oldName + "'");
-        dialog.setContentText("New name:");
-
-        dialog.showAndWait()
+        ModalHelper.showTextInput(mainStage, "Rename Project", "New project name", oldName)
                 .ifPresent(
                         newName -> {
                             if (AppData.updateProject(oldName, newName)) {
@@ -164,19 +149,18 @@ public class DashboardController {
     }
 
     private void handleDeleteProject(String projectName) {
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-        SceneHelper.styleDialog(confirm);
-        confirm.setTitle("Delete Project");
-        confirm.setHeaderText("Delete '" + projectName + "'?");
-        confirm.setContentText("This will permanently remove the project and all its tasks.");
-
-        confirm.showAndWait()
-                .filter(response -> response == ButtonType.OK)
-                .ifPresent(
-                        response -> {
-                            AppData.deleteProject(projectName);
-                            updateProjectsList();
-                        });
+        boolean confirmed =
+                ModalHelper.showConfirm(
+                        mainStage,
+                        "Delete Project",
+                        "Delete '"
+                                + projectName
+                                + "'? This will permanently remove the project and all its tasks.",
+                        "Delete");
+        if (confirmed) {
+            AppData.deleteProject(projectName);
+            updateProjectsList();
+        }
     }
 
     public void showTasks(String projectName) {
@@ -191,18 +175,10 @@ public class DashboardController {
             throw new IllegalStateException("Failed to load Kanban task view", e);
         }
 
-        Map<String, Double> sceneDimension = SceneHelper.getSceneDimension(0.8);
-        Scene scene = new Scene(root, sceneDimension.get("width"), sceneDimension.get("height"));
-        SceneHelper.applyTheme(scene);
-        mainStage.setScene(scene);
+        WindowHelper.setShellContent(mainStage, root);
     }
 
     private void showErrorAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        SceneHelper.styleDialog(alert);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        ModalHelper.showError(mainStage, title, message);
     }
 }

@@ -1,22 +1,15 @@
 package com.farrelad.taskmanager.controllers;
 
-import com.farrelad.taskmanager.helper.SceneHelper;
+import com.farrelad.taskmanager.helper.ModalHelper;
 import com.farrelad.taskmanager.models.Task;
 import com.farrelad.taskmanager.storage.AppData;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class KanbanTaskController {
-    private static final String STATUS_TODO = "To Do";
     private static final String STATUS_IN_PROGRESS = "In Progress";
     private static final String STATUS_DONE = "Done";
 
@@ -53,100 +46,45 @@ public class KanbanTaskController {
         if (projectName == null) {
             return;
         }
-        Dialog<ButtonType> dialog = new Dialog<>();
-        SceneHelper.styleDialog(dialog);
-        dialog.setTitle("New Task");
-        dialog.setHeaderText("Add a task to '" + projectName + "'");
-
-        TextField nameField = new TextField();
-        nameField.setPromptText("Task title");
-        TextArea descriptionField = new TextArea();
-        descriptionField.setPromptText("Task description (optional)");
-        descriptionField.setPrefRowCount(3);
-        ComboBox<String> statusBox = new ComboBox<>();
-        statusBox.getItems().addAll(STATUS_TODO, STATUS_IN_PROGRESS, STATUS_DONE);
-        statusBox.setValue(STATUS_TODO);
-
-        VBox content =
-                new VBox(
-                        10,
-                        new Label("Title:"),
-                        nameField,
-                        new Label("Description:"),
-                        descriptionField,
-                        new Label("Status:"),
-                        statusBox);
-        dialog.getDialogPane().setContent(content);
-        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
-
-        dialog.showAndWait()
-                .filter(response -> response == ButtonType.OK)
+        Stage owner = getOwnerStage();
+        ModalHelper.showTaskDialog(owner, "New Task", null)
                 .ifPresent(
-                        response -> {
-                            String title = nameField.getText();
+                        result -> {
+                            String title = result.name();
                             if (title == null || title.isBlank()) {
                                 showErrorAlert("Invalid Task", "Task title cannot be empty.");
                                 return;
                             }
-                            Task newTask =
-                                    new Task(
-                                            title.trim(),
-                                            descriptionField.getText().trim(),
-                                            statusBox.getValue());
+                            String desc =
+                                    result.description() == null ? "" : result.description().trim();
+                            Task newTask = new Task(title.trim(), desc, result.status());
                             AppData.createNewTask(projectName, newTask);
                             updateTasksList();
                         });
     }
 
     private void handleEditTask(Task task) {
-        Dialog<ButtonType> dialog = new Dialog<>();
-        SceneHelper.styleDialog(dialog);
-        dialog.setTitle("Edit Task");
-        dialog.setHeaderText("Update or delete task");
-
-        TextField nameField = new TextField(task.getName());
-        TextArea descriptionField = new TextArea(task.getDescription());
-        descriptionField.setPrefRowCount(3);
-        ComboBox<String> statusBox = new ComboBox<>();
-        statusBox.getItems().addAll(STATUS_TODO, STATUS_IN_PROGRESS, STATUS_DONE);
-        statusBox.setValue(task.getStatus());
-
-        VBox content =
-                new VBox(
-                        10,
-                        new Label("Title:"),
-                        nameField,
-                        new Label("Description:"),
-                        descriptionField,
-                        new Label("Status:"),
-                        statusBox);
-        dialog.getDialogPane().setContent(content);
-
-        ButtonType deleteType = new ButtonType("Delete", ButtonBar.ButtonData.LEFT);
-        dialog.getDialogPane()
-                .getButtonTypes()
-                .addAll(deleteType, ButtonType.OK, ButtonType.CANCEL);
-
-        dialog.showAndWait()
+        Stage owner = getOwnerStage();
+        ModalHelper.showTaskDialog(owner, "Edit Task", task)
                 .ifPresent(
-                        response -> {
-                            if (response == deleteType) {
+                        result -> {
+                            if (result.deleted()) {
                                 AppData.deleteTask(projectName, task);
                                 updateTasksList();
-                            } else if (response == ButtonType.OK) {
-                                String title = nameField.getText();
-                                if (title == null || title.isBlank()) {
-                                    showErrorAlert("Invalid Task", "Task title cannot be empty.");
-                                    return;
-                                }
-                                AppData.updateTask(
-                                        projectName,
-                                        task,
-                                        title,
-                                        descriptionField.getText(),
-                                        statusBox.getValue());
-                                updateTasksList();
+                                return;
                             }
+                            String title = result.name();
+                            if (title == null || title.isBlank()) {
+                                showErrorAlert("Invalid Task", "Task title cannot be empty.");
+                                return;
+                            }
+                            AppData.updateTask(
+                                    projectName,
+                                    task,
+                                    title,
+                                    result.description(),
+                                    result.status());
+                            updateTasksList();
                         });
     }
 
@@ -193,12 +131,16 @@ public class KanbanTaskController {
         }
     }
 
+    private Stage getOwnerStage() {
+        if (projectTitleLabel != null
+                && projectTitleLabel.getScene() != null
+                && projectTitleLabel.getScene().getWindow() instanceof Stage stage) {
+            return stage;
+        }
+        return null;
+    }
+
     private void showErrorAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        SceneHelper.styleDialog(alert);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        ModalHelper.showError(getOwnerStage(), title, message);
     }
 }
