@@ -1,7 +1,7 @@
-package farrel.ad.taskmanager.controllers;
+package com.farrelad.taskmanager.controllers;
 
-import farrel.ad.taskmanager.models.Task;
-import farrel.ad.taskmanager.storage.AppData;
+import com.farrelad.taskmanager.models.Task;
+import com.farrelad.taskmanager.storage.AppData;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;

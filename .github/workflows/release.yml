@@ -1,0 +1,206 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numeric version for jpackage (e.g. 0.1.0)"
+        required: true
+        default: "0.1.0"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      app_version: ${{ steps.ver.outputs.app_version }}
+      is_tag: ${{ steps.ver.outputs.is_tag }}
+    steps:
+      - name: Resolve version
+        id: ver
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            RAW="${{ inputs.version }}"
+            echo "is_tag=false" >> "$GITHUB_OUTPUT"
+          else
+            RAW="${GITHUB_REF_NAME#v}"
+            echo "is_tag=true" >> "$GITHUB_OUTPUT"
+          fi
+          # jpackage requires numeric X.Y.Z without pre-release suffixes
+          CLEAN="${RAW%%-*}"
+          echo "app_version=$CLEAN" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows-x64
+          - os: macos-latest
+            platform: macos-arm64
+          - os: ubuntu-latest
+            platform: linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 22
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+
+      - name: Set Maven version (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x mvnw
+          ./mvnw -B versions:set -DnewVersion="${{ needs.prepare.outputs.app_version }}" -DgenerateBackupPoms=false
+
+      - name: Set Maven version (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\mvnw.cmd -B versions:set "-DnewVersion=${{ needs.prepare.outputs.app_version }}" -DgenerateBackupPoms=false
+
+      - name: Build jlink runtime image (Unix)
+        if: runner.os != 'Windows'
+        run: ./mvnw -B clean test javafx:jlink
+
+      - name: Build jlink runtime image (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\mvnw.cmd -B clean test javafx:jlink
+
+      - name: Install WiX Toolset (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install wixtoolset -y --no-progress
+          $wixBin = Get-ChildItem "C:\Program Files (x86)\WiX Toolset*\bin" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+          if ($wixBin) { $wixBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append }
+
+      - name: Package Windows (.zip + .msi)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.prepare.outputs.app_version }}"
+          New-Item -ItemType Directory -Path target/dist -Force | Out-Null
+
+          jpackage `
+            --type app-image `
+            --name "Task Manager" `
+            --app-version $ver `
+            --vendor "Farrel AD" `
+            --icon "packaging/icons/task-icon.ico" `
+            --runtime-image "target/app" `
+            --module "com.farrelad.taskmanager/com.farrelad.taskmanager.Main" `
+            --dest "target/dist"
+
+          Compress-Archive -Path "target/dist/Task Manager" -DestinationPath "target/dist/TaskManager-$ver-windows-x64.zip" -Force
+
+          jpackage `
+            --type msi `
+            --name "Task Manager" `
+            --app-version $ver `
+            --vendor "Farrel AD" `
+            --icon "packaging/icons/task-icon.ico" `
+            --win-dir-chooser `
+            --win-menu `
+            --win-shortcut `
+            --win-menu-group "Task Manager" `
+            --runtime-image "target/app" `
+            --module "com.farrelad.taskmanager/com.farrelad.taskmanager.Main" `
+            --dest "target/dist"
+
+          $msi = Get-ChildItem "target/dist/*.msi" | Select-Object -First 1
+          Move-Item -Path $msi.FullName -Destination "target/dist/TaskManager-$ver-windows-x64.msi" -Force
+
+      - name: Package macOS (.dmg)
+        if: runner.os == 'macOS'
+        run: |
+          VER="${{ needs.prepare.outputs.app_version }}"
+          mkdir -p target/dist
+          jpackage \
+            --type dmg \
+            --name "Task Manager" \
+            --app-version "$VER" \
+            --vendor "Farrel AD" \
+            --icon "packaging/icons/task-icon.icns" \
+            --runtime-image "target/app" \
+            --module "com.farrelad.taskmanager/com.farrelad.taskmanager.Main" \
+            --dest "target/dist"
+          DMG=$(ls target/dist/*.dmg | head -n 1)
+          mv "$DMG" "target/dist/TaskManager-$VER-macos-arm64.dmg"
+
+      - name: Package Linux (.deb + .tar.gz)
+        if: runner.os == 'Linux'
+        run: |
+          VER="${{ needs.prepare.outputs.app_version }}"
+          sudo apt-get update
+          sudo apt-get install -y fakeroot binutils
+          mkdir -p target/dist
+
+          jpackage \
+            --type deb \
+            --name "task-manager" \
+            --app-version "$VER" \
+            --vendor "Farrel AD" \
+            --icon "src/main/resources/img/task-icon.png" \
+            --linux-shortcut \
+            --linux-menu-group "Utility" \
+            --runtime-image "target/app" \
+            --module "com.farrelad.taskmanager/com.farrelad.taskmanager.Main" \
+            --dest "target/dist"
+          DEB=$(ls target/dist/*.deb | head -n 1)
+          mv "$DEB" "target/dist/TaskManager-$VER-linux-x64.deb"
+
+          jpackage \
+            --type app-image \
+            --name "TaskManager" \
+            --app-version "$VER" \
+            --vendor "Farrel AD" \
+            --icon "src/main/resources/img/task-icon.png" \
+            --runtime-image "target/app" \
+            --module "com.farrelad.taskmanager/com.farrelad.taskmanager.Main" \
+            --dest "target/dist"
+          tar -czf "target/dist/TaskManager-$VER-linux-x64.tar.gz" -C target/dist TaskManager
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.platform }}
+          path: |
+            target/dist/*.zip
+            target/dist/*.msi
+            target/dist/*.dmg
+            target/dist/*.deb
+            target/dist/*.tar.gz
+
+  release:
+    needs: [prepare, build]
+    if: needs.prepare.outputs.is_tag == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums
+        working-directory: release-assets
+        run: sha256sum * > checksums.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

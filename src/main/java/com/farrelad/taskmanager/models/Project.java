@@ -1,4 +1,4 @@
-package farrel.ad.taskmanager.models;
+package com.farrelad.taskmanager.models;
 
 import java.util.ArrayList;
 

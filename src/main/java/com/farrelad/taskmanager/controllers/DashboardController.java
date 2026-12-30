@@ -1,8 +1,8 @@
-package farrel.ad.taskmanager.controllers;
+package com.farrelad.taskmanager.controllers;
 
-import farrel.ad.taskmanager.helper.SceneHelper;
-import farrel.ad.taskmanager.models.Project;
-import farrel.ad.taskmanager.storage.AppData;
+import com.farrelad.taskmanager.helper.SceneHelper;
+import com.farrelad.taskmanager.models.Project;
+import com.farrelad.taskmanager.storage.AppData;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

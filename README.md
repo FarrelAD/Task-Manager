@@ -20,5 +20,31 @@
 
 ---
 
-All data used by the app is managed through the [AppData](src/main/java/farrel/ad/taskmanager/storage/AppData.java) class. This includes a `Map<String, Project> projectsData = new HashMap<>();` attribute, where all project data is stored.Any changes made in `AppData` will automatically and dynamically update the view.
+All data used by the app is managed through the [AppData](src/main/java/com/farrelad/taskmanager/storage/AppData.java) class. This includes a `Map<String, Project> projectsData = new HashMap<>();` attribute, where all project data is stored. Any changes made in `AppData` will automatically and dynamically update the view.
+
+## Download & Installation
+
+Pre-built native packages (with a bundled Java runtime — no separate Java installation required) are published on the [GitHub Releases](https://github.com/FarrelAD/Task-Manager-Java-GUI/releases) page:
+
+- **Windows (x64):** Download `.msi` (installer) or `.zip` (portable `.exe`).
+- **macOS (Apple Silicon):** Download `.dmg` and drag **Task Manager** to Applications.
+- **Linux (x64):** Download `.deb` (Ubuntu/Debian) or `.tar.gz` (portable).
+
+> [!NOTE]
+> Releases are currently unsigned. On Windows SmartScreen, click **More info -> Run anyway**; on macOS, right-click the app and choose **Open** on first launch.
+
+## Building & Packaging Locally
+
+Requires **JDK 25 (LTS)** (includes `jpackage`).
+
+```bash
+# Run from source
+./mvnw javafx:run
+```
+
+On Windows, build a native portable `.zip` (and `.msi` if WiX Toolset is installed):
+
+```powershell
+.\packaging\package.ps1
+```
 

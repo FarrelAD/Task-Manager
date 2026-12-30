@@ -1,7 +1,7 @@
-package farrel.ad.taskmanager.storage;
+package com.farrelad.taskmanager.storage;
 
-import farrel.ad.taskmanager.models.Project;
-import farrel.ad.taskmanager.models.Task;
+import com.farrelad.taskmanager.models.Project;
+import com.farrelad.taskmanager.models.Task;
 
 import java.util.ArrayList;
 import java.util.HashMap;

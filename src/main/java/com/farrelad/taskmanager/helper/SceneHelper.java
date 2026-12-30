@@ -1,4 +1,4 @@
-package farrel.ad.taskmanager.helper;
+package com.farrelad.taskmanager.helper;
 
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
