@@ -1,7 +1,6 @@
 module com.farrelad.taskmanager {
     requires javafx.controls;
     requires javafx.fxml;
-    requires java.desktop;
 
     opens com.farrelad.taskmanager to
             javafx.fxml;

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-30
+
+### Changed
+- **Distribution Size Optimization**: Enabled `jlink` ZIP compression (`<compress>2</compress>`) in `pom.xml` and removed unused `requires java.desktop;` from `module-info.java` (keeping `java.desktop` scoped to tests), reducing the installed Windows app image from ~127 MB to ~56.7 MB (~55% smaller).
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
