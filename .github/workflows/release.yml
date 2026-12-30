@@ -125,11 +125,16 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           VER="${{ needs.prepare.outputs.app_version }}"
+          # macOS jpackage requires major version >= 1
+          MAC_VER="$VER"
+          if [[ "$MAC_VER" == 0.* ]]; then
+            MAC_VER="1.${MAC_VER#0.}"
+          fi
           mkdir -p target/dist
           jpackage \
             --type dmg \
             --name "Task Manager" \
-            --app-version "$VER" \
+            --app-version "$MAC_VER" \
             --vendor "Farrel AD" \
             --icon "packaging/icons/task-icon.icns" \
             --runtime-image "target/app" \
