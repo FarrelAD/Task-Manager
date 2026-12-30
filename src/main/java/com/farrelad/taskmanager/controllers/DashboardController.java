@@ -3,6 +3,9 @@ package com.farrelad.taskmanager.controllers;
 import com.farrelad.taskmanager.helper.SceneHelper;
 import com.farrelad.taskmanager.models.Project;
 import com.farrelad.taskmanager.storage.AppData;
+import java.io.IOException;
+import java.util.Map;
+import java.util.Objects;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -12,17 +15,12 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-import java.util.Map;
-import java.util.Objects;
-
 public class DashboardController {
     private static Stage mainStage;
 
     private static final int MAX_COLUMNS = 3;
 
-    @FXML
-    private GridPane projectsGrid;
+    @FXML private GridPane projectsGrid;
 
     @FXML
     private void initialize() {
@@ -43,7 +41,8 @@ public class DashboardController {
             VBox layout = new VBox(20);
             Label label = new Label(entry.getKey());
 
-            layout.setStyle("""
+            layout.setStyle(
+                    """
                 -fx-background-color: #FFFFFF;
                 -fx-padding: 20px;
                 -fx-alignment: CENTER;
@@ -52,7 +51,8 @@ public class DashboardController {
                 -fx-transition: transform 0.2s ease-in-out;
             """);
 
-            label.setStyle("""
+            label.setStyle(
+                    """
                 -fx-font-weight: bold;
                 -fx-font-size: 18px;
             """);
@@ -74,7 +74,10 @@ public class DashboardController {
         KanbanTaskController.setData(projectName);
         Parent root;
         try {
-            root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/views/KanbanTask.fxml")));
+            root =
+                    FXMLLoader.load(
+                            Objects.requireNonNull(
+                                    getClass().getResource("/views/KanbanTask.fxml")));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -1,10 +1,8 @@
 name: CI
 
 on:
-  push:
-    branches: [master, dev]
   pull_request:
-    branches: [master, dev]
+    branches: [master]
 
 jobs:
   build:
@@ -13,15 +11,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 22
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 25
+          java-version-file: .java-version
           cache: maven
 
       - name: Make mvnw executable
         run: chmod +x mvnw
 
-      - name: Build, test, and create jlink image
-        run: ./mvnw -B clean test javafx:jlink
+      - name: Verify formatting, lint, static analysis, tests, and jlink
+        run: ./mvnw -B verify javafx:jlink

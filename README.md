@@ -47,4 +47,3 @@ On Windows, build a native portable `.zip` (and `.msi` if WiX Toolset is install
 ```powershell
 .\packaging\package.ps1
 ```
-

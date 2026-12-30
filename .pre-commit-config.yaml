@@ -1,0 +1,26 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-xml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+
+  - repo: local
+    hooks:
+      - id: maven-quality-check
+        name: Maven Spotless, Checkstyle & PMD
+        entry: >-
+          python -c "import glob, os, subprocess, sys;
+          env = os.environ.copy();
+          jdks = sorted(glob.glob(os.path.expanduser('~/.jdks/jdk-25*')), reverse=True);
+          (env.update({'JAVA_HOME': jdks[0], 'PATH': os.path.join(jdks[0], 'bin') + os.pathsep + env.get('PATH', '')}) if jdks and '25' not in env.get('JAVA_HOME', '') else None);
+          mvnw = 'mvnw.cmd' if os.name == 'nt' else './mvnw';
+          sys.exit(subprocess.call([mvnw, '-B', 'spotless:check', 'checkstyle:check', 'pmd:check'], env=env))"
+        language: system
+        files: ^(src/|pom\.xml|config/)
+        pass_filenames: false

@@ -10,14 +10,11 @@ public class KanbanTaskController {
 
     private static String projectName;
 
-    @FXML
-    private VBox todoColumn;
+    @FXML private VBox todoColumn;
 
-    @FXML
-    private VBox inProgressColumn;
+    @FXML private VBox inProgressColumn;
 
-    @FXML
-    private VBox doneColumn;
+    @FXML private VBox doneColumn;
 
     @FXML
     private void initialize() {
@@ -33,7 +30,8 @@ public class KanbanTaskController {
             Button taskButton = new Button(task.getName());
 
             taskButton.setPrefWidth(230);
-            taskButton.setStyle("""
+            taskButton.setStyle(
+                    """
                 -fx-background-color: #16A085;
                 -fx-text-fill: white;
                 -fx-background-color: #D2C7FF;
@@ -46,11 +44,14 @@ public class KanbanTaskController {
             """);
 
             switch (task.getStatus()) {
-                case "To Do": todoColumn.getChildren().add(taskButton);
+                case "To Do":
+                    todoColumn.getChildren().add(taskButton);
                     break;
-                case "In Progress": inProgressColumn.getChildren().add(taskButton);
+                case "In Progress":
+                    inProgressColumn.getChildren().add(taskButton);
                     break;
-                case "Done": doneColumn.getChildren().add(taskButton);
+                case "Done":
+                    doneColumn.getChildren().add(taskButton);
                     break;
             }
         }

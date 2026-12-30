@@ -1,5 +1,9 @@
 package com.farrelad.taskmanager;
 
+import com.farrelad.taskmanager.controllers.LoginController;
+import com.farrelad.taskmanager.storage.AppData;
+import java.io.IOException;
+import java.util.Objects;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -7,15 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-import java.util.Objects;
-
-import com.farrelad.taskmanager.controllers.LoginController;
-import com.farrelad.taskmanager.storage.AppData;
-
 public class Main extends Application {
-    private static final String CORRECT_PIN = "123123";
-
     @Override
     public void start(Stage primaryStage) throws IOException {
         primaryStage.setTitle("Task Manager");
@@ -26,7 +22,12 @@ public class Main extends Application {
         LoginController loginController = loader.getController();
         loginController.setLoginStage(primaryStage);
 
-        primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/img/task-icon.png"))));
+        primaryStage
+                .getIcons()
+                .add(
+                        new Image(
+                                Objects.requireNonNull(
+                                        getClass().getResourceAsStream("/img/task-icon.png"))));
 
         Scene scene = new Scene(root, 400, 300);
         primaryStage.setScene(scene);
