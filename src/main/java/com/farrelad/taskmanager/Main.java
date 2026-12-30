@@ -1,7 +1,6 @@
 package com.farrelad.taskmanager;
 
 import com.farrelad.taskmanager.controllers.LoginController;
-import com.farrelad.taskmanager.storage.AppData;
 import java.io.IOException;
 import java.util.Objects;
 import javafx.application.Application;
@@ -36,7 +35,6 @@ public class Main extends Application {
     }
 
     public static void main(String[] args) {
-        AppData.initializeData();
         launch();
     }
 }

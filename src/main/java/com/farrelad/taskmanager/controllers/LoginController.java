@@ -1,6 +1,7 @@
 package com.farrelad.taskmanager.controllers;
 
 import com.farrelad.taskmanager.helper.SceneHelper;
+import com.farrelad.taskmanager.storage.AppData;
 import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
@@ -12,26 +13,56 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class LoginController {
-    private static final String CORRECT_PIN = "123123";
     private static Stage loginStage;
     private static Stage mainStage;
 
-    @FXML private PasswordField pinField1, pinField2, pinField3, pinField4, pinField5, pinField6;
+    @FXML private Label titleLabel;
+    @FXML private Label subtitleLabel;
+    @FXML private PasswordField pinField1;
+    @FXML private PasswordField pinField2;
+    @FXML private PasswordField pinField3;
+    @FXML private PasswordField pinField4;
+    @FXML private PasswordField pinField5;
+    @FXML private PasswordField pinField6;
     @FXML private Label validationLabel;
     @FXML private Button submitButton;
 
+    private boolean isSetupMode;
+
     @FXML
     private void initialize() {
+        isSetupMode = !AppData.hasConfiguredPin();
+        if (isSetupMode) {
+            titleLabel.setText("Welcome!");
+            subtitleLabel.setText("Create a 6-Digit PIN");
+            submitButton.setText("Set PIN");
+        } else {
+            titleLabel.setText("Welcome back!");
+            subtitleLabel.setText("Enter 6-Digit PIN");
+            submitButton.setText("Verify");
+        }
+
         PasswordField[] pinFields = {
             pinField1, pinField2, pinField3, pinField4, pinField5, pinField6
         };
         for (int i = 0; i < pinFields.length; i++) {
             final int index = i;
             pinFields[i].setOnKeyTyped(event -> handlePinFieldFocus(pinFields, index));
+            pinFields[i].setOnKeyPressed(
+                    event -> {
+                        if (event.getCode() == KeyCode.BACK_SPACE
+                                && pinFields[index].getText().isEmpty()
+                                && index > 0) {
+                            pinFields[index - 1].requestFocus();
+                        } else if (event.getCode() == KeyCode.ENTER) {
+                            verifyPin(pinFields);
+                        }
+                    });
         }
 
         submitButton.setOnMouseEntered(
@@ -68,6 +99,10 @@ public class LoginController {
 
     private void handlePinFieldFocus(PasswordField[] pinFields, int index) {
         PasswordField currentField = pinFields[index];
+        String text = currentField.getText();
+        if (text.length() > 1) {
+            currentField.setText(text.substring(0, 1));
+        }
         if (currentField.getText().length() == 1 && index < pinFields.length - 1) {
             pinFields[index + 1].requestFocus();
         }
@@ -78,52 +113,67 @@ public class LoginController {
         for (PasswordField pf : pinFields) {
             pinInput.append(pf.getText());
         }
+        String pin = pinInput.toString();
 
-        if (pinInput.toString().equals(CORRECT_PIN)) {
+        if (isSetupMode) {
+            if (!AppData.configurePin(pin)) {
+                showError("Please enter a valid 6-digit numeric PIN.", pinFields);
+                return;
+            }
+            validationLabel.setText("PIN configured!");
+            validationLabel.setTextFill(Color.GREEN);
+            openDashboard();
+            return;
+        }
+
+        if (AppData.verifyPin(pin)) {
             validationLabel.setText("Access granted!");
             validationLabel.setTextFill(Color.GREEN);
-
-            // Close the current stage window
-            this.loginStage.close();
-
-            FXMLLoader dashboardLoader =
-                    new FXMLLoader(getClass().getResource("/views/Dashboard.fxml"));
-            FXMLLoader sidebarLoader =
-                    new FXMLLoader(getClass().getResource("/components/Sidebar.fxml"));
-            Parent dashboardRoot;
-            try {
-                dashboardRoot = dashboardLoader.load();
-                sidebarLoader.load();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-
-            this.setMainStage(new Stage());
-            SidebarController.setMainStage(this.getMainStage());
-            DashboardController.setMainStage(this.getMainStage());
-
-            Map<String, Double> sceneDimension = SceneHelper.getSceneDimension(0.8);
-            Scene scene =
-                    new Scene(
-                            dashboardRoot,
-                            sceneDimension.get("width"),
-                            sceneDimension.get("height"));
-
-            mainStage
-                    .getIcons()
-                    .add(
-                            new Image(
-                                    Objects.requireNonNull(
-                                            getClass().getResourceAsStream("/img/task-icon.png"))));
-            mainStage.setScene(scene);
-            mainStage.show();
+            openDashboard();
         } else {
-            validationLabel.setText("Incorrect PIN. Please try again.");
-            validationLabel.setTextFill(Color.RED);
-            for (PasswordField pf : pinFields) {
-                pf.clear();
-            }
-            pinFields[0].requestFocus();
+            showError("Incorrect PIN. Please try again.", pinFields);
         }
+    }
+
+    private void showError(String message, PasswordField[] pinFields) {
+        validationLabel.setText(message);
+        validationLabel.setTextFill(Color.RED);
+        for (PasswordField pf : pinFields) {
+            pf.clear();
+        }
+        pinFields[0].requestFocus();
+    }
+
+    private void openDashboard() {
+        loginStage.close();
+
+        FXMLLoader dashboardLoader =
+                new FXMLLoader(getClass().getResource("/views/Dashboard.fxml"));
+        FXMLLoader sidebarLoader =
+                new FXMLLoader(getClass().getResource("/components/Sidebar.fxml"));
+        Parent dashboardRoot;
+        try {
+            dashboardRoot = dashboardLoader.load();
+            sidebarLoader.load();
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to load dashboard view", e);
+        }
+
+        setMainStage(new Stage());
+        SidebarController.setMainStage(getMainStage());
+        DashboardController.setMainStage(getMainStage());
+
+        Map<String, Double> sceneDimension = SceneHelper.getSceneDimension(0.8);
+        Scene scene =
+                new Scene(dashboardRoot, sceneDimension.get("width"), sceneDimension.get("height"));
+
+        mainStage
+                .getIcons()
+                .add(
+                        new Image(
+                                Objects.requireNonNull(
+                                        getClass().getResourceAsStream("/img/task-icon.png"))));
+        mainStage.setScene(scene);
+        mainStage.show();
     }
 }

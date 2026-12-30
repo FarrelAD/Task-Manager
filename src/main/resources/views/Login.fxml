@@ -6,7 +6,7 @@
 <?import javafx.scene.text.*?>
 
 <VBox alignment="CENTER" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.farrelad.taskmanager.controllers.LoginController">
-    <Label alignment="CENTER" contentDisplay="CENTER" text="Welcome back!">
+    <Label fx:id="titleLabel" alignment="CENTER" contentDisplay="CENTER" text="Welcome back!">
         <font>
             <Font name="Arial Bold" size="26.0" />
         </font>
@@ -14,7 +14,7 @@
          <Insets bottom="30.0" top="30.0" />
       </VBox.margin>
     </Label>
-    <Label alignment="CENTER" contentDisplay="CENTER" text="Enter 6-Digit PIN" textAlignment="CENTER">
+    <Label fx:id="subtitleLabel" alignment="CENTER" contentDisplay="CENTER" text="Enter 6-Digit PIN" textAlignment="CENTER">
         <font>
             <Font name="Arial" size="18.0" />
         </font>
