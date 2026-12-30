@@ -12,7 +12,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -32,7 +31,7 @@ public class LoginController {
         };
         for (int i = 0; i < pinFields.length; i++) {
             final int index = i;
-            pinFields[i].setOnKeyTyped(event -> handlePinFieldFocus(event, pinFields, index));
+            pinFields[i].setOnKeyTyped(event -> handlePinFieldFocus(pinFields, index));
         }
 
         submitButton.setOnMouseEntered(
@@ -67,7 +66,7 @@ public class LoginController {
         return mainStage;
     }
 
-    private void handlePinFieldFocus(KeyEvent event, PasswordField[] pinFields, int index) {
+    private void handlePinFieldFocus(PasswordField[] pinFields, int index) {
         PasswordField currentField = pinFields[index];
         if (currentField.getText().length() == 1 && index < pinFields.length - 1) {
             pinFields[index + 1].requestFocus();

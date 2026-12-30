@@ -12,8 +12,6 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class Main extends Application {
-    private static final String CORRECT_PIN = "123123";
-
     @Override
     public void start(Stage primaryStage) throws IOException {
         primaryStage.setTitle("Task Manager");
