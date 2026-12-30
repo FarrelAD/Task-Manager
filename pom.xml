@@ -6,7 +6,7 @@
 
   <groupId>com.farrelad</groupId>
   <artifactId>TaskManager</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <name>TaskManager</name>
 
   <properties>
@@ -186,7 +186,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.3</version>
         <configuration>
-          <argLine>--add-opens javafx.graphics/com.sun.javafx.application=ALL-UNNAMED --add-opens javafx.graphics/com.sun.javafx.robot=ALL-UNNAMED --add-reads com.farrelad.taskmanager=ALL-UNNAMED</argLine>
+          <argLine>--add-opens javafx.graphics/com.sun.javafx.application=ALL-UNNAMED --add-opens javafx.graphics/com.sun.javafx.robot=ALL-UNNAMED --add-modules java.desktop --add-reads com.farrelad.taskmanager=ALL-UNNAMED,java.desktop</argLine>
         </configuration>
       </plugin>
       <plugin>
@@ -205,6 +205,7 @@
               <noManPages>true</noManPages>
               <stripDebug>true</stripDebug>
               <noHeaderFiles>true</noHeaderFiles>
+              <compress>2</compress>
             </configuration>
           </execution>
         </executions>
