@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Numeric version for jpackage (e.g. 0.1.0)"
+        description: "Numeric version for jpackage (e.g. 1.0.0)"
         required: true
-        default: "0.1.0"
+        default: "1.0.0"
 
 jobs:
   prepare:
@@ -68,8 +68,12 @@ jobs:
         run: |
           .\mvnw.cmd -B versions:set "-DnewVersion=${{ needs.prepare.outputs.app_version }}" -DgenerateBackupPoms=false
 
-      - name: Build jlink runtime image (Unix)
-        if: runner.os != 'Windows'
+      - name: Build jlink runtime image (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a ./mvnw -B clean test javafx:jlink
+
+      - name: Build jlink runtime image (macOS)
+        if: runner.os == 'macOS'
         run: ./mvnw -B clean test javafx:jlink
 
       - name: Build jlink runtime image (Windows)

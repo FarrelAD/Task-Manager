@@ -1,26 +1,30 @@
-# Creating a Java GUI Desktop App with JavaFX
+# TaskUP — Minimalist JavaFX Task Manager
 
-> [!WARNING]
-> Currently, this project is only for displaying projects and tasks based on the stored data. Users still cannot create, update, or delete tasks.
+A flat, two-tone monochrome desktop task manager built with **Java 25 (LTS)** and **JavaFX 25**, featuring local persistence, Kanban boards, a unified task list, and a monthly calendar view.
 
-## Login Window
-![Login window](docs/img/login-window.png)
+## Features
 
-## Dashboard Scene with Dynamic View to Display All Projects
-![Dashboard scene](docs/img/dashboard-scene.png)
+- **Minimalist Two-Tone Monochrome UI**: Flat black, dark-grey, and white design with custom borderless window chrome, custom flat modals, and modular CSS design tokens (`src/main/resources/styles/`).
+- **Dashboard**: Live project search, completion summary banner, project cards with progress bars, a mini-calendar widget, and a task breakdown panel.
+- **Kanban Board**: Manage tasks across `To-Do`, `In Progress`, and `Done` with drag-and-drop, one-click `‹` / `›` quick-move buttons, and right-click context menus.
+- **All Tasks**: Search and filter tasks across all projects by status (`All`, `To Do`, `In Progress`, `Done`) with clickable project badges.
+- **Calendar**: Monthly calendar grid highlighting scheduled tasks by optional due date, with a selected-day detail panel.
+- **Desktop Navigation**: Global `←` / `→` history buttons in the title bar (`Alt+Left` / `Alt+Right`) and clickable Kanban breadcrumbs.
+- **Local Persistence**: Projects and tasks are stored locally in `~/.taskmanager/projects.dat` via [AppData](src/main/java/com/farrelad/taskmanager/storage/AppData.java).
 
-## Dynamic View to Display Tasks
-### Tasks - Exercise Routine
-![Tasks - Exercise routine](docs/img/tasks-exercise-routine-scene.png)
+## Screenshots
 
-### Tasks - Software Development
-![Tasks - Software development](docs/img/tasks-software-development-scene.png)
+### Dashboard
+![Dashboard](docs/img/dashboard-scene.png)
 
----
+### Kanban Board
+![Kanban Board](docs/img/kanban-scene.png)
 
----
+### All Tasks
+![All Tasks](docs/img/all-tasks-scene.png)
 
-All data used by the app is managed through the [AppData](src/main/java/com/farrelad/taskmanager/storage/AppData.java) class. This includes a `Map<String, Project> projectsData = new HashMap<>();` attribute, where all project data is stored. Any changes made in `AppData` will automatically and dynamically update the view.
+### Calendar
+![Calendar](docs/img/calendar-scene.png)
 
 ## Download & Installation
 
@@ -33,13 +37,16 @@ Pre-built native packages (with a bundled Java runtime — no separate Java inst
 > [!NOTE]
 > Releases are currently unsigned. On Windows SmartScreen, click **More info -> Run anyway**; on macOS, right-click the app and choose **Open** on first launch.
 
-## Building & Packaging Locally
+## Building, Testing & Packaging Locally
 
 Requires **JDK 25 (LTS)** (includes `jpackage`).
 
 ```bash
 # Run from source
 ./mvnw javafx:run
+
+# Run unit tests, TestFX UI tests, and static checks (Spotless, Checkstyle, PMD, SpotBugs)
+./mvnw verify
 ```
 
 On Windows, build a native portable `.zip` (and `.msi` if WiX Toolset is installed):

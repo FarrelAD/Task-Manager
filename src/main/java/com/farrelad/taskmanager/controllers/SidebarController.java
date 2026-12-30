@@ -1,69 +1,52 @@
 package com.farrelad.taskmanager.controllers;
 
-import com.farrelad.taskmanager.helper.SceneHelper;
-import java.io.IOException;
-import java.util.Map;
-import java.util.Objects;
+import com.farrelad.taskmanager.helper.NavigationHelper;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 public class SidebarController {
-
-    private static Stage mainStage;
+    private static String activeRoute = NavigationHelper.ROUTE_DASHBOARD;
 
     @FXML private Label appTitle;
 
     @FXML private Button dashboardButton;
 
+    @FXML private Button allTasksButton;
+
     @FXML private Button calendarButton;
-
-    @FXML private Button settingsButton;
-
-    @FXML private Button accountButton;
 
     @FXML
     public void initialize() {
         dashboardButton.setOnMouseEntered(e -> dashboardButton.setCursor(Cursor.HAND));
+        allTasksButton.setOnMouseEntered(e -> allTasksButton.setCursor(Cursor.HAND));
         calendarButton.setOnMouseEntered(e -> calendarButton.setCursor(Cursor.HAND));
-        settingsButton.setOnMouseEntered(e -> settingsButton.setCursor(Cursor.HAND));
-        accountButton.setOnMouseEntered(e -> accountButton.setCursor(Cursor.HAND));
 
-        dashboardButton.setOnAction(e -> showDashboard());
-        calendarButton.setOnAction(e -> showCalendar());
-        settingsButton.setOnAction(e -> showSettings());
-        accountButton.setOnAction(e -> showAccount());
+        dashboardButton.setOnAction(e -> NavigationHelper.navigateToDashboard());
+        allTasksButton.setOnAction(e -> NavigationHelper.navigateToAllTasks());
+        calendarButton.setOnAction(e -> NavigationHelper.navigateToCalendar());
+
+        updateActiveStyles();
     }
 
     public static void setMainStage(Stage stage) {
-        mainStage = stage;
+        // Retained for Main startup compatibility; routing is managed by NavigationHelper.
     }
 
-    private void showDashboard() {
-        Parent root;
-        try {
-            root =
-                    FXMLLoader.load(
-                            Objects.requireNonNull(
-                                    getClass().getResource("/views/Dashboard.fxml")));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        Map<String, Double> sceneDimension = SceneHelper.getSceneDimension(0.8);
-        Scene scene = new Scene(root, sceneDimension.get("width"), sceneDimension.get("height"));
-
-        mainStage.setScene(scene);
+    public static void setActiveRoute(String route) {
+        activeRoute = route;
     }
 
-    private void showCalendar() {}
+    private void updateActiveStyles() {
+        setButtonActive(dashboardButton, NavigationHelper.ROUTE_DASHBOARD.equals(activeRoute));
+        setButtonActive(allTasksButton, NavigationHelper.ROUTE_ALL_TASKS.equals(activeRoute));
+        setButtonActive(calendarButton, NavigationHelper.ROUTE_CALENDAR.equals(activeRoute));
+    }
 
-    private void showSettings() {}
-
-    private void showAccount() {}
+    private void setButtonActive(Button button, boolean active) {
+        button.getStyleClass().removeAll("nav-btn", "nav-btn-active");
+        button.getStyleClass().add(active ? "nav-btn-active" : "nav-btn");
+    }
 }

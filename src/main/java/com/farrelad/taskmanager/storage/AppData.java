@@ -2,144 +2,104 @@ package com.farrelad.taskmanager.storage;
 
 import com.farrelad.taskmanager.models.Project;
 import com.farrelad.taskmanager.models.Task;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Base64;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class AppData {
-    private static Map<String, Project> projectsData = new HashMap<>();
+    private static final String PROJECTS_FILE = "projects.dat";
+    private static final String RECORD_PROJECT = "PROJECT";
+    private static final String RECORD_TASK = "TASK";
+
+    private static Path storageDirectory = Path.of(System.getProperty("user.home"), ".taskmanager");
+    private static Map<String, Project> projectsData = new LinkedHashMap<>();
 
     static {
         initializeData();
     }
 
+    public static void setStorageDirectory(Path directory) {
+        storageDirectory = directory;
+        initializeData();
+    }
+
+    public static Path getStorageDirectory() {
+        return storageDirectory;
+    }
+
     public static void initializeData() {
-        Project softwareDevelopment = new Project("Software Development");
-        softwareDevelopment.addTask(
-                new Task("Code Review", "Review the latest pull requests", "To Do"));
-        softwareDevelopment.addTask(
-                new Task(
-                        "Fix Bugs",
-                        "Address bugs in the user authentication system",
-                        "In Progress"));
-        softwareDevelopment.addTask(
-                new Task("Write Unit Tests", "Write unit tests for new features", "To Do"));
-        softwareDevelopment.addTask(
-                new Task("Deploy to Production", "Deploy the updated code to production", "Done"));
-        softwareDevelopment.addTask(
-                new Task("Refactor Code", "Refactor legacy code for better readability", "To Do"));
-        softwareDevelopment.addTask(
-                new Task(
-                        "Attend Stand-up Meeting",
-                        "Daily team stand-up meeting for updates",
-                        "Done"));
-        softwareDevelopment.addTask(
-                new Task(
-                        "Document API Endpoints",
-                        "Document all API endpoints for the backend",
-                        "To Do"));
-        softwareDevelopment.addTask(
-                new Task(
-                        "Collaborate on New Features",
-                        "Brainstorm new features with the product team",
-                        "In Progress"));
+        projectsData = new LinkedHashMap<>();
+        Path projectsPath = storageDirectory.resolve(PROJECTS_FILE);
+        if (!Files.exists(projectsPath)) {
+            return;
+        }
 
-        // Project 2: Personal Website
-        Project personalWebsite = new Project("Personal Website");
-        personalWebsite.addTask(
-                new Task("Design Homepage", "Create a design for the homepage", "To Do"));
-        personalWebsite.addTask(
-                new Task(
-                        "Build Blog Section",
-                        "Develop the blog section with dynamic content",
-                        "In Progress"));
-        personalWebsite.addTask(
-                new Task("Optimize Images", "Reduce image sizes for faster load times", "Done"));
-        personalWebsite.addTask(
-                new Task(
-                        "Set Up Hosting",
-                        "Choose a hosting platform and deploy the website",
-                        "To Do"));
-        personalWebsite.addTask(
-                new Task("Add Contact Form", "Create a contact form on the website", "To Do"));
-        personalWebsite.addTask(
-                new Task(
-                        "Create About Me Page",
-                        "Write content for the About Me page",
-                        "In Progress"));
-        personalWebsite.addTask(
-                new Task("SEO Optimization", "Optimize website for search engines", "To Do"));
-        personalWebsite.addTask(
-                new Task(
-                        "Integrate Analytics",
-                        "Set up Google Analytics for tracking visitors",
-                        "In Progress"));
+        try (BufferedReader reader =
+                Files.newBufferedReader(projectsPath, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                parseRecordLine(line);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to load projects data from " + projectsPath, e);
+        }
+    }
 
-        // Project 3: Exercise Routine
-        Project exerciseRoutine = new Project("Exercise Routine");
-        exerciseRoutine.addTask(
-                new Task("Morning Stretch", "Stretch for 15 minutes in the morning", "Done"));
-        exerciseRoutine.addTask(
-                new Task("Go for a Run", "Run 5 kilometers in the evening", "In Progress"));
-        exerciseRoutine.addTask(new Task("Yoga Session", "Attend an online yoga class", "To Do"));
-        exerciseRoutine.addTask(
-                new Task("Strength Training", "Lift weights for strength building", "To Do"));
-        exerciseRoutine.addTask(
-                new Task(
-                        "Track Nutrition",
-                        "Log daily calories and nutrition intake",
-                        "In Progress"));
-        exerciseRoutine.addTask(
-                new Task("Meditation", "Meditate for 10 minutes before bed", "To Do"));
-        exerciseRoutine.addTask(
-                new Task("Stretch After Run", "Do stretching exercises after a run", "To Do"));
-        exerciseRoutine.addTask(
-                new Task("Attend Fitness Class", "Join a fitness class at the local gym", "Done"));
+    private static void parseRecordLine(String line) {
+        if (line.isBlank()) {
+            return;
+        }
+        String[] parts = line.split("\\|", -1);
+        if (RECORD_PROJECT.equals(parts[0]) && parts.length >= 2) {
+            String projectName = decode(parts[1]);
+            projectsData.putIfAbsent(projectName, new Project(projectName));
+        } else if (RECORD_TASK.equals(parts[0]) && parts.length >= 5) {
+            String projectName = decode(parts[1]);
+            String taskName = decode(parts[2]);
+            String description = decode(parts[3]);
+            String status = decode(parts[4]);
+            String dueDate = parts.length >= 6 ? decode(parts[5]) : "";
+            Project project = projectsData.computeIfAbsent(projectName, Project::new);
+            project.addTask(new Task(taskName, description, status, dueDate));
+        }
+    }
 
-        // Project 4: Learning New Technology
-        Project learningNewTech = new Project("Learning New Technology");
-        learningNewTech.addTask(
-                new Task(
-                        "Learn JavaScript ES6",
-                        "Study ES6 features like async/await and promises",
-                        "To Do"));
-        learningNewTech.addTask(
-                new Task(
-                        "Build a Simple React App",
-                        "Create a basic to-do list app using React",
-                        "To Do"));
-        learningNewTech.addTask(
-                new Task(
-                        "Watch a Tutorial on Node.js",
-                        "Watch a 2-hour tutorial on Node.js basics",
-                        "In Progress"));
-        learningNewTech.addTask(
-                new Task(
-                        "Write a Blog Post on React",
-                        "Write a blog post to explain React basics",
-                        "Done"));
-        learningNewTech.addTask(
-                new Task(
-                        "Read a Book on Python",
-                        "Read 'Automate the Boring Stuff with Python'",
-                        "To Do"));
-        learningNewTech.addTask(
-                new Task(
-                        "Complete a Full-Stack Tutorial",
-                        "Complete a full-stack JavaScript tutorial",
-                        "In Progress"));
-        learningNewTech.addTask(
-                new Task(
-                        "Contribute to an Open Source Project",
-                        "Submit a pull request to an open source repo",
-                        "To Do"));
-        learningNewTech.addTask(
-                new Task("Practice Algorithms", "Solve 5 coding problems on LeetCode", "Done"));
-
-        projectsData.put(softwareDevelopment.getProjectName(), softwareDevelopment);
-        projectsData.put(personalWebsite.getProjectName(), personalWebsite);
-        projectsData.put(exerciseRoutine.getProjectName(), exerciseRoutine);
-        projectsData.put(learningNewTech.getProjectName(), learningNewTech);
+    public static void saveData() {
+        try {
+            Files.createDirectories(storageDirectory);
+            Path projectsPath = storageDirectory.resolve(PROJECTS_FILE);
+            try (BufferedWriter writer =
+                    Files.newBufferedWriter(projectsPath, StandardCharsets.UTF_8)) {
+                for (Project project : projectsData.values()) {
+                    writer.write(RECORD_PROJECT + "|" + encode(project.getProjectName()));
+                    writer.newLine();
+                    for (Task task : project.getTasks()) {
+                        writer.write(
+                                RECORD_TASK
+                                        + "|"
+                                        + encode(project.getProjectName())
+                                        + "|"
+                                        + encode(task.getName())
+                                        + "|"
+                                        + encode(task.getDescription())
+                                        + "|"
+                                        + encode(task.getStatus())
+                                        + "|"
+                                        + encode(task.getDueDate()));
+                        writer.newLine();
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to save projects data", e);
+        }
     }
 
     public static Map<String, Project> getProjectsData() {
@@ -147,18 +107,112 @@ public class AppData {
     }
 
     public static ArrayList<Task> getTasksData(String projectName) {
+        if (projectName == null || !projectsData.containsKey(projectName)) {
+            return new ArrayList<>();
+        }
         return projectsData.get(projectName).getTasks();
     }
 
-    public static void createNewProject() {}
+    public static boolean createNewProject(String projectName) {
+        if (projectName == null || projectName.isBlank()) {
+            return false;
+        }
+        String trimmed = projectName.trim();
+        if (projectsData.containsKey(trimmed)) {
+            return false;
+        }
+        projectsData.put(trimmed, new Project(trimmed));
+        saveData();
+        return true;
+    }
 
-    public static void updateProject() {}
+    public static boolean updateProject(String oldName, String newName) {
+        if (oldName == null
+                || newName == null
+                || newName.isBlank()
+                || !projectsData.containsKey(oldName)) {
+            return false;
+        }
+        String trimmedNew = newName.trim();
+        if (!oldName.equals(trimmedNew) && projectsData.containsKey(trimmedNew)) {
+            return false;
+        }
+        Project project = projectsData.remove(oldName);
+        project.setProjectName(trimmedNew);
+        projectsData.put(trimmedNew, project);
+        saveData();
+        return true;
+    }
 
-    public static void deleteProject() {}
+    public static boolean deleteProject(String projectName) {
+        if (projectName == null || projectsData.remove(projectName) == null) {
+            return false;
+        }
+        saveData();
+        return true;
+    }
 
-    public static void createNewTask() {}
+    public static boolean createNewTask(String projectName, Task task) {
+        if (projectName == null || task == null || !projectsData.containsKey(projectName)) {
+            return false;
+        }
+        projectsData.get(projectName).addTask(task);
+        saveData();
+        return true;
+    }
 
-    public static void updateTask() {}
+    public static boolean updateTask(
+            String projectName,
+            Task task,
+            String newName,
+            String newDescription,
+            String newStatus) {
+        return updateTask(projectName, task, newName, newDescription, newStatus, null);
+    }
 
-    public static void deleteTask() {}
+    public static boolean updateTask(
+            String projectName,
+            Task task,
+            String newName,
+            String newDescription,
+            String newStatus,
+            String newDueDate) {
+        if (projectName == null || task == null || !projectsData.containsKey(projectName)) {
+            return false;
+        }
+        if (newName != null && !newName.isBlank()) {
+            task.setName(newName.trim());
+        }
+        if (newDescription != null) {
+            task.setDescription(newDescription.trim());
+        }
+        if (newStatus != null && !newStatus.isBlank()) {
+            task.setStatus(newStatus);
+        }
+        if (newDueDate != null) {
+            task.setDueDate(newDueDate.trim());
+        }
+        saveData();
+        return true;
+    }
+
+    public static boolean deleteTask(String projectName, Task task) {
+        if (projectName == null || task == null || !projectsData.containsKey(projectName)) {
+            return false;
+        }
+        boolean removed = projectsData.get(projectName).getTasks().remove(task);
+        if (removed) {
+            saveData();
+        }
+        return removed;
+    }
+
+    private static String encode(String value) {
+        String safe = value == null ? "" : value;
+        return Base64.getEncoder().encodeToString(safe.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static String decode(String encoded) {
+        return new String(Base64.getDecoder().decode(encoded), StandardCharsets.UTF_8);
+    }
 }
