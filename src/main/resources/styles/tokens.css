@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Design Tokens & Base Typography
+   ========================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Arial", sans-serif;
+
+    /* Surface Tokens */
+    -color-bg-canvas: #F5F5F5;
+    -color-bg-surface: #FFFFFF;
+    -color-bg-subtle: #ECECEC;
+    -color-bg-hover: #FAFAFA;
+    -color-bg-hover-strong: #E5E5E5;
+
+    /* Ink / Text Tokens */
+    -color-ink-primary: #111111;
+    -color-ink-hover: #2B2B2B;
+    -color-ink-secondary: #404040;
+    -color-ink-muted: #737373;
+    -color-ink-subtle: #8C8C8C;
+    -color-ink-disabled: #BFBFBF;
+    -color-ink-on-dark: #FFFFFF;
+    -color-ink-sidebar: #A3A3A3;
+
+    /* Border & Accent Tokens */
+    -color-border: #E0E0E0;
+    -color-border-strong: #D4D4D4;
+    -color-danger: #B00020;
+
+    /* Sidebar Dark Tokens */
+    -color-sidebar-hover: #222222;
+    -color-sidebar-active: #262626;
+
+    -fx-focus-color: -color-ink-primary;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Canvases */
+.login-canvas {
+    -fx-background-color: -color-bg-surface;
+}
+
+.app-canvas {
+    -fx-background-color: -color-bg-canvas;
+}
+
+/* Typography */
+.title-xl {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-primary;
+}
+
+.title-lg {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-primary;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-ink-muted;
+}
+
+.card-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-primary;
+}
+
+.card-meta {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-ink-muted;
+}
+
+.empty-state-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: -color-ink-muted;
+}

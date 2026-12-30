@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Views: Kanban Board, Breadcrumbs, All Tasks & Full Calendar
+   ========================================================================== */
+
+/* Kanban Columns & Task Cards */
+.kanban-column {
+    -fx-background-color: -color-bg-subtle;
+    -fx-padding: 14;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.kanban-column-drop-target {
+    -fx-background-color: -color-bg-hover-strong;
+    -fx-border-color: -color-ink-primary;
+    -fx-border-width: 1.5;
+}
+
+.column-pill-header {
+    -fx-background-color: -color-ink-primary;
+    -fx-text-fill: -color-ink-on-dark;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 16;
+}
+
+.column-count-badge {
+    -fx-background-color: -color-bg-surface;
+    -fx-text-fill: -color-ink-primary;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.task-card {
+    -fx-background-color: -color-bg-surface;
+    -fx-text-fill: -color-ink-primary;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 12 14 12 14;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-border-strong;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+
+.task-card:hover {
+    -fx-border-color: -color-ink-primary;
+    -fx-background-color: -color-bg-hover;
+}
+
+.task-card-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-primary;
+}
+
+.task-move-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-ink-muted;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-width: 24;
+    -fx-pref-width: 24;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-padding: 0;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.task-move-btn:hover {
+    -fx-background-color: -color-ink-primary;
+    -fx-text-fill: -color-ink-on-dark;
+}
+
+/* Breadcrumbs */
+.breadcrumb-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-ink-muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.breadcrumb-btn:hover {
+    -fx-background-color: -color-bg-hover-strong;
+    -fx-text-fill: -color-ink-primary;
+}
+
+.breadcrumb-sep {
+    -fx-text-fill: -color-ink-subtle;
+    -fx-font-size: 12px;
+}
+
+.breadcrumb-current {
+    -fx-text-fill: -color-ink-primary;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* All Tasks View */
+.task-row-card {
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16 12 16;
+    -fx-cursor: hand;
+}
+
+.task-row-card:hover {
+    -fx-border-color: -color-ink-primary;
+}
+
+.project-link-badge {
+    -fx-background-color: -color-bg-subtle;
+    -fx-text-fill: -color-ink-secondary;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.project-link-badge:hover {
+    -fx-background-color: -color-ink-primary;
+    -fx-text-fill: -color-ink-on-dark;
+}
+
+/* Full Calendar Grid */
+.cal-day-cell {
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.cal-day-cell:hover {
+    -fx-border-color: -color-ink-primary;
+}
+
+.cal-day-cell-selected {
+    -fx-background-color: -color-bg-hover;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-ink-primary;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.cal-day-num-today {
+    -fx-background-color: -color-ink-primary;
+    -fx-text-fill: -color-ink-on-dark;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-min-width: 22;
+    -fx-min-height: 22;
+    -fx-alignment: center;
+    -fx-background-radius: 11;
+}
+
+.cal-task-chip {
+    -fx-background-color: -color-bg-subtle;
+    -fx-text-fill: -color-ink-primary;
+    -fx-font-size: 11px;
+    -fx-padding: 3 6 3 6;
+    -fx-background-radius: 6;
+}

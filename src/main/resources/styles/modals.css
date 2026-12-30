@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Custom Flat Modals & Validation Labels
+   ========================================================================== */
+
+.modal-card {
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -color-ink-primary;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-padding: 22 24 22 24;
+    -fx-effect: none;
+}
+
+.modal-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-primary;
+}
+
+.modal-title-error {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-danger;
+}
+
+.modal-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-ink-secondary;
+    -fx-wrap-text: true;
+}
+
+.modal-field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-secondary;
+}
+
+.modal-close-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-ink-muted;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-width: 28;
+    -fx-pref-width: 28;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-background-radius: 14;
+    -fx-cursor: hand;
+}
+
+.modal-close-btn:hover {
+    -fx-background-color: -color-bg-subtle;
+    -fx-text-fill: -color-ink-primary;
+}
+
+.validation-error {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-danger;
+}
+
+.validation-success {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-primary;
+}

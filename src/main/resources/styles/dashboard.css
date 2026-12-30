@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Dashboard (Summary Banner, Project Cards, Progress Bars, Mini Calendar)
+   ========================================================================== */
+
+.summary-banner {
+    -fx-background-color: -color-ink-primary;
+    -fx-background-radius: 14;
+    -fx-padding: 14 20 14 20;
+}
+
+.summary-banner-text {
+    -fx-text-fill: -color-ink-on-dark;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.summary-banner-sub {
+    -fx-text-fill: -color-ink-sidebar;
+    -fx-font-size: 12px;
+}
+
+.side-panel-card {
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-padding: 16 18 16 18;
+}
+
+.project-card {
+    -fx-background-color: -color-bg-surface;
+    -fx-padding: 20 22 20 22;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+    -fx-effect: none;
+}
+
+.project-card:hover {
+    -fx-border-color: -color-ink-primary;
+    -fx-background-color: -color-bg-hover;
+}
+
+.progress-track {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 4;
+    -fx-min-height: 6;
+    -fx-pref-height: 6;
+    -fx-max-height: 6;
+}
+
+.progress-fill {
+    -fx-background-color: -color-ink-primary;
+    -fx-background-radius: 4;
+    -fx-min-height: 6;
+    -fx-pref-height: 6;
+    -fx-max-height: 6;
+}
+
+/* Mini Calendar */
+.mini-cal-dow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-ink-subtle;
+}
+
+.mini-cal-day {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-ink-secondary;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-alignment: center;
+    -fx-background-radius: 14;
+}
+
+.mini-cal-today {
+    -fx-background-color: -color-ink-primary;
+    -fx-text-fill: -color-ink-on-dark;
+    -fx-font-weight: bold;
+}
+
+.mini-cal-has-task {
+    -fx-background-color: -color-bg-subtle;
+    -fx-font-weight: bold;
+}
