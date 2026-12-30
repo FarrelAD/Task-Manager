@@ -1,4 +1,4 @@
-package farrel.ad.taskmanager.models;
+package com.farrelad.taskmanager.models;
 
 public class Task {
     private String name;

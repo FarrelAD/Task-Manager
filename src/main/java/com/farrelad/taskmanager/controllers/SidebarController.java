@@ -1,6 +1,6 @@
-package farrel.ad.taskmanager.controllers;
+package com.farrelad.taskmanager.controllers;
 
-import farrel.ad.taskmanager.helper.SceneHelper;
+import com.farrelad.taskmanager.helper.SceneHelper;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;

@@ -1,4 +1,4 @@
-package farrel.ad.taskmanager;
+package com.farrelad.taskmanager;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -10,8 +10,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Objects;
 
-import farrel.ad.taskmanager.controllers.LoginController;
-import farrel.ad.taskmanager.storage.AppData;
+import com.farrelad.taskmanager.controllers.LoginController;
+import com.farrelad.taskmanager.storage.AppData;
 
 public class Main extends Application {
     private static final String CORRECT_PIN = "123123";

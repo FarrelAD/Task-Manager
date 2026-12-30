@@ -20,7 +20,7 @@
 
 ---
 
-All data used by the app is managed through the [AppData](src/main/java/farrel/ad/taskmanager/storage/AppData.java) class. This includes a `Map<String, Project> projectsData = new HashMap<>();` attribute, where all project data is stored. Any changes made in `AppData` will automatically and dynamically update the view.
+All data used by the app is managed through the [AppData](src/main/java/com/farrelad/taskmanager/storage/AppData.java) class. This includes a `Map<String, Project> projectsData = new HashMap<>();` attribute, where all project data is stored. Any changes made in `AppData` will automatically and dynamically update the view.
 
 ## Download & Installation
 
@@ -35,7 +35,7 @@ Pre-built native packages (with a bundled Java runtime — no separate Java inst
 
 ## Building & Packaging Locally
 
-Requires **JDK 22** (includes `jpackage`).
+Requires **JDK 25 (LTS)** (includes `jpackage`).
 
 ```bash
 # Run from source

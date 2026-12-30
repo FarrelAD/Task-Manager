@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 
 $AppName = "Task Manager"
 $Vendor = "Farrel AD"
-$Module = "farrel.ad.taskmanager/farrel.ad.taskmanager.Main"
+$Module = "com.farrelad.taskmanager/com.farrelad.taskmanager.Main"
 $Icon = "packaging/icons/task-icon.ico"
 $RuntimeImage = "target/app"
 $DistDir = "target/dist"
