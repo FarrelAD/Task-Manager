@@ -30,6 +30,7 @@ class TaskManagerUiTest extends UiTestBase {
 
     @Test
     void blankAndDuplicateProjectShowsValidationErrorModal() {
+        clickOn("#searchField");
         clickOn("#newProjectButton");
         waitForNode("Save");
         clickOn("Save");

@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-30
+
+### Added
+- **Flat Two-Tone Monochrome UI**: Redesigned the entire interface in a flat black, dark-grey, and white aesthetic using modular stylesheets (`tokens.css`, `controls.css`, `shell.css`, `modals.css`, `dashboard.css`, `views.css`) with centralized JavaFX looked-up color tokens.
+- **Custom Borderless Window Chrome & Flat Modals**: Replaced native OS window frames and JavaFX `Alert`/`Dialog` popups with `WindowHelper` (`StageStyle.UNDECORATED`, custom title bar, drag, maximize/restore, edge resize) and `ModalHelper` (`StageStyle.TRANSPARENT`).
+- **Local Persistence & Full CRUD**: Added file-backed persistence (`~/.taskmanager/projects.dat`) via `AppData` for creating, renaming, updating, and deleting projects and tasks (with optional due dates).
+- **Dashboard Overview**: Added live project search, a summary banner with completion rate, a mini-calendar widget, and a task status breakdown card.
+- **Kanban Quick Actions**: Added drag-and-drop between columns, one-click `‹` / `›` quick-move buttons, and right-click context menus.
+- **All Tasks & Calendar Views**: Added a unified searchable/filterable task list (`All Tasks`) and a monthly `Calendar` grid with a selected-day detail panel.
+- **Desktop Navigation History**: Added `NavigationHelper` with `←` / `→` title-bar history buttons, `Alt+Left` / `Alt+Right` shortcuts, Kanban breadcrumbs, and clickable project links.
+- **Automated UI Testing**: Added a TestFX (`4.0.18`) UI test suite (`TaskManagerUiTest`) with PNG screenshot capture and `xvfb-run` CI support.
+
+### Changed
+- **Streamlined Navigation**: Focused the sidebar on `Dashboard`, `All Tasks`, and `Calendar`.
+
+### Removed
+- **PIN Login & Placeholder Tabs**: Removed the PIN login flow and unimplemented `Settings` and `Account` placeholders.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
