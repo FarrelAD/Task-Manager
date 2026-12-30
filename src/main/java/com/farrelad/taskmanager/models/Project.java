@@ -29,9 +29,6 @@ public class Project {
 
     @Override
     public String toString() {
-        return "Project{" +
-                "projectName='" + projectName + '\'' +
-                ", tasks=" + tasks +
-                '}';
+        return "Project{" + "projectName='" + projectName + '\'' + ", tasks=" + tasks + '}';
     }
 }

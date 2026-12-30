@@ -1,6 +1,9 @@
 package com.farrelad.taskmanager.controllers;
 
 import com.farrelad.taskmanager.helper.SceneHelper;
+import java.io.IOException;
+import java.util.Map;
+import java.util.Objects;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
@@ -10,28 +13,19 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-import java.util.Map;
-import java.util.Objects;
-
 public class SidebarController {
 
     private static Stage mainStage;
 
-    @FXML
-    private Label appTitle;
+    @FXML private Label appTitle;
 
-    @FXML
-    private Button dashboardButton;
+    @FXML private Button dashboardButton;
 
-    @FXML
-    private Button calendarButton;
+    @FXML private Button calendarButton;
 
-    @FXML
-    private Button settingsButton;
+    @FXML private Button settingsButton;
 
-    @FXML
-    private Button accountButton;
+    @FXML private Button accountButton;
 
     @FXML
     public void initialize() {
@@ -53,7 +47,10 @@ public class SidebarController {
     private void showDashboard() {
         Parent root;
         try {
-            root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/views/Dashboard.fxml")));
+            root =
+                    FXMLLoader.load(
+                            Objects.requireNonNull(
+                                    getClass().getResource("/views/Dashboard.fxml")));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -64,15 +61,9 @@ public class SidebarController {
         mainStage.setScene(scene);
     }
 
-    private void showCalendar() {
+    private void showCalendar() {}
 
-    }
+    private void showSettings() {}
 
-    private void showSettings() {
-
-    }
-
-    private void showAccount() {
-
-    }
+    private void showAccount() {}
 }

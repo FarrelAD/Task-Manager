@@ -1,10 +1,9 @@
 package com.farrelad.taskmanager.helper;
 
-import javafx.geometry.Rectangle2D;
-import javafx.stage.Screen;
-
 import java.util.HashMap;
 import java.util.Map;
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 
 public class SceneHelper {
     public static Map<String, Double> getSceneDimension(double desiredSize) {

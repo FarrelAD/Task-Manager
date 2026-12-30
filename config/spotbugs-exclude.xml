@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+  <!-- JavaFX Stage and MVC model collections are intentionally shared by reference -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,EI_EXPOSE_STATIC_REP2,MS_EXPOSE_REP"/>
+  </Match>
+
+  <!-- Existing LoginController static stage holder -->
+  <Match>
+    <Class name="com.farrelad.taskmanager.controllers.LoginController"/>
+    <Bug pattern="ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD"/>
+  </Match>
+</FindBugsFilter>
